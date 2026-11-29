@@ -1,0 +1,155 @@
+/* James's inbox keeps the conversation open alongside the intake tools. */
+.system-board[data-demo="demo"] {
+  grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+  grid-template-areas: "thread parse" "thread sms" "thread lead";
+  gap: 9px 20px;
+  background: #111922;
+}
+[data-demo="demo"] > [data-kind="inbox"] { grid-area: thread; align-self: stretch; background:#192432; }
+[data-demo="demo"] > [data-kind="automation"] {grid-area:parse}
+[data-demo="demo"] > [data-kind="messages"] {grid-area:sms}
+[data-demo="demo"] > [data-kind="crm"] {grid-area:lead}
+.reply-contact,.review-profile {display:grid; grid-template-columns:auto 1fr; align-items:center; gap:2px 10px; padding:12px;}
+.reply-avatar,.review-monogram {grid-row:span 2; display:grid; place-items:center; width:38px; height:38px; border-radius:50%; background:#344963; color:#dcecff; font:bold 14px system-ui;}
+.reply-contact strong {color:#f4f7ff;font:650 18px system-ui}
+.reply-contact > span:last-child,.review-profile > span:last-child {color:#b6c1ce;font:12px system-ui}
+[data-demo="demo"] [data-kind="inbox"] .system-records {flex:1; max-height:clamp(145px,39vh,285px); align-content:start; gap:8px; padding-block:8px;}
+[data-demo="demo"] [data-kind="inbox"] .system-record {display:block; width:88%; padding:7px 10px; background:#2b3848; border:0; border-radius:11px 11px 11px 2px;}
+[data-demo="demo"] [data-kind="inbox"] .system-record::before {display:none}
+[data-demo="demo"] [data-kind="inbox"] [data-key="offer"] {justify-self:end; background:#244965; border-radius:11px 11px 2px 11px;}
+.reply-timer,.review-receipt {display:flex; align-items:center; justify-content:space-between; gap:10px; margin:6px 11px 0; font:600 11px system-ui;color:#b8cbd7;}
+.reply-timer strong {color:#bde9f5;font:600 20px/1 monospace}
+[data-demo="demo"] [data-kind="automation"] .system-record {grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:2px}
+[data-demo="demo"] [data-kind="crm"] .system-record {padding-block:2px}
+
+/* Sarah's sequence planner runs horizontally above her form and email history. */
+.system-board[data-demo="demo2"] {grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);grid-template-areas:"cadence cadence" "form email" "calendar email";gap:12px 18px;background:#181a20;}
+[data-demo="demo2"] > [data-kind="automation"] {grid-area:cadence; display:grid; grid-template-columns:minmax(120px,1fr) minmax(0,2fr); background:#292637;}
+[data-demo="demo2"] > [data-kind="inbox"] {grid-area:form}
+[data-demo="demo2"] > [data-kind="calendar"] {grid-area:calendar}
+[data-demo="demo2"] > [data-kind="messages"] {grid-area:email;align-self:stretch}
+[data-demo="demo2"] [data-kind="automation"] .system-station__head {background:transparent;border:0;}
+.follow-cadence {grid-column:2;grid-row:1 / span 3;display:flex;align-items:flex-start;list-style:none;margin:0;padding:11px 14px 8px 0;}
+.follow-cadence li {position:relative;flex:1;min-width:0;display:grid;gap:3px;padding:17px 3px 0 0;font:11px/1.2 system-ui;color:#beb8d1;}
+.follow-cadence li::before {content:"";position:absolute;top:4px;left:0;right:0;height:2px;background:#615b73;}
+.follow-cadence li:last-child::before {display:none}
+.follow-cadence li::after {content:"";position:absolute;top:0;left:0;width:10px;height:10px;border:2px solid #8c829e;border-radius:50%;background:#292637;box-sizing:border-box;}
+.follow-cadence [data-phase="sent"]::after {background:#d4beff;border-color:#d4beff}
+.follow-cadence [data-phase="cancelled"] strong {text-decoration:line-through}
+[data-demo="demo2"] [data-kind="messages"] .system-records {max-height:clamp(120px,31vh,205px);}
+[data-demo="demo2"] [data-kind="messages"] .system-record {width:100%;box-sizing:border-box; border:0;border-top:1px solid #41414d; border-radius:0; background:transparent; margin:0; padding:8px 0;}
+[data-demo="demo2"] [data-kind="messages"] .system-record__label {color:#c9b7e8}
+[data-demo="demo2"] [data-kind="messages"] .system-choice {margin-top:auto}
+
+/* The closed client file is paired with a typeset testimonial and correspondence ledger. */
+.system-board[data-demo="demo3"] {grid-template-columns:minmax(0,.95fr) minmax(0,1.35fr);grid-template-areas:"file review" "file letters" "follow letters";gap:12px 18px;background:#1c201e;}
+[data-demo="demo3"] > [data-kind="crm"] {grid-area:file;align-self:stretch;background:#242c26;}
+[data-demo="demo3"] > [data-kind="reviews"] {grid-area:review;background:#eee9dc;color:#333b31;border:1px solid #cfc7b3;--record-ink:#30362f;--record-muted:#525c50;}
+[data-demo="demo3"] > [data-kind="automation"] {grid-area:follow}
+[data-demo="demo3"] > [data-kind="messages"] {grid-area:letters;align-self:stretch}
+.review-profile strong {font: normal 24px/1 Georgia,serif;color:#f3efdf;}
+.review-monogram {border-radius:4px;background:#39493d;color:#eadfc2;font:20px Georgia,serif}
+.review-receipt {margin:6px 10px 9px;padding-top:7px;border-top:1px solid #485048;color:#c4d1c3;}
+.review-receipt strong {font:23px Georgia,serif;color:#e6e4c9}
+[data-demo="demo3"] [data-kind="reviews"] .system-station__head {background:none;border-bottom-color:#d4cebc}
+[data-demo="demo3"] [data-kind="reviews"] .system-station__head h4,[data-demo="demo3"] [data-kind="reviews"] .system-station__state {color:#414b3f}
+[data-demo="demo3"] [data-kind="reviews"] .system-records {max-height:160px;}
+[data-demo="demo3"] [data-kind="reviews"] .system-record {display:block;background:transparent;border:0;padding:4px 0;}
+[data-demo="demo3"] [data-kind="reviews"] .system-record__label {color:#525c50}
+[data-demo="demo3"] [data-kind="reviews"] [data-key="stars"] .system-record__value {font:23px/1.15 Georgia,serif;color:#81631e;letter-spacing:2px;}
+[data-demo="demo3"] [data-kind="reviews"] [data-key="excerpt"] .system-record__value {font:italic 16px/1.25 Georgia,serif;color:#30362f;}
+[data-demo="demo3"] [data-kind="messages"] .system-record {border:0;border-left:2px solid #818b79;background:none;border-radius:0;padding:3px 8px;}
+@media (max-width:540px) {
+  .system-board[data-demo="demo"] {grid-template-areas:"thread thread" "parse lead" "sms sms";grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px;}
+  [data-demo="demo"] [data-kind="inbox"] .system-records {max-height:140px;}
+  .system-board[data-demo="demo2"] {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"cadence cadence" "email email" "form calendar";gap:9px;}
+  [data-demo="demo2"] > [data-kind="automation"] {grid-template-columns: minmax(95px, .85fr) minmax(0, 1.3fr);}
+  .system-board[data-demo="demo3"] {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"file review" "follow follow" "letters letters";gap:9px;}
+  .review-profile {display:flex;align-items:flex-start;flex-direction:column;gap:4px;padding:8px;}
+  .review-monogram {display:none;}
+  .review-profile strong {font-size:20px;}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .follow-cadence li::after {transition:background .25s,border-color .25s;}
+  html[data-playback="playing"] [data-demo="demo"] [data-kind="inbox"] .system-record[data-changed] {animation:reply-arrive .35s ease-out both;}
+  @keyframes reply-arrive {from {opacity:.5;transform:translateX(-5px)} to {opacity:1;transform:none}}
+}
+[data-demo="demo"] .system-wire {stroke:#3a5368}
+[data-demo="demo"] .system-transfer {background:#24384a;color:#d0ebff;border-color:#718fa5}
+[data-demo="demo2"] .system-wire {stroke:#585169}
+[data-demo="demo2"] .system-transfer {background:#353044;color:#eee4ff;border-color:#9485ab}
+[data-demo="demo3"] .system-wire {stroke:#545e4d}
+[data-demo="demo3"] .system-transfer {background:#344136;color:#edf1df;border-color:#8c9d82}
+/* The reply clock is the focal point of the live dispatch console. */
+[data-demo="demo"] .reply-timer {display:grid; grid-template-columns: clamp(46px,8vw,70px) auto; grid-template-rows:auto auto; justify-content:start; gap:2px 14px; margin:0; padding:12px 14px; border-block:1px solid #475565; background:#13232e;}
+.reply-timer > span {align-self:end; font:650 10px/1.4 system-ui; letter-spacing:.13em; text-transform:uppercase; color:#a9c3c9;}
+.reply-timer > strong {font:500 clamp(36px,6vw,57px)/.97 ui-monospace,Consolas,monospace; letter-spacing:-.08em; color:#b6f8e9;font-variant-numeric:tabular-nums;}
+.reply-dial {grid-row:span 2; width:100%; aspect-ratio:1; position:relative;border-radius:50%;background:conic-gradient(from 0deg,#9de7cc 0 var(--elapsed,0deg),#394952 var(--elapsed,0deg) 360deg);}
+.reply-dial::before {content:"";position:absolute;inset:4px;border-radius:50%;background:repeating-conic-gradient(#899fa650 0deg 2deg,transparent 2deg 30deg),#13232e;}
+.reply-dial::after {content:"";position:absolute;left:48.5%;top:15%;height:35%;width:3%;border-radius:3px;background:#e1fff2;transform-origin:center bottom;transform:rotate(var(--elapsed,0deg));}
+[data-demo="demo"] .reply-contact {padding-block:8px;}
+@media(max-width:540px){[data-demo="demo"] .reply-timer {grid-template-columns:40px auto 1fr;grid-template-rows:auto;padding:7px 10px;gap:9px}.reply-dial {grid-row:auto}.reply-timer > span {align-self:center}.reply-timer > strong {justify-self:end;font-size:37px}}
+
+/* Open correspondence on a light paper surface with the reply controls beneath it. */
+[data-demo="demo2"] > [data-kind="messages"] {background:#f8f8fb;border:1px solid #c4c1d0;border-radius:7px;color:#333740; --record-ink:#262839;}
+[data-demo="demo2"] [data-kind="messages"] .system-station__head {background:#e8e8f0;border:0;padding:5px 12px;border-radius:6px 6px 0 0;}
+[data-demo="demo2"] [data-kind="messages"] .system-station__head h4 {color:#545367;font:600 11px/1.2 system-ui;}
+[data-demo="demo2"] [data-kind="messages"] .system-icon {width:14px;height:14px;flex-basis:14px;border:0;background:none;color:#686781;}
+.follow-envelope {padding:11px 13px 8px;border-bottom:1px solid #d8d8e4;}
+.follow-envelope h5 {margin:0 0 10px;font:650 clamp(17px,2.4vw,23px)/1.15 system-ui;letter-spacing:-.035em;color:#282a37;}
+.follow-sender {display:grid;grid-template-columns:auto 1fr;gap:0 7px;align-items:center;color:#515263;font:11px/1.4 system-ui;}
+.follow-sender strong {color:#2b2c39;}
+.follow-avatar {grid-row:span 2;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#ded9eb;color:#54476d;font-weight:650;}
+[data-demo="demo2"] [data-kind="messages"] .system-station__state,[data-demo="demo2"] [data-kind="messages"] .system-record__label {color:#615782;}
+[data-demo="demo2"] [data-kind="messages"] .system-record {border-color:#dbdbe3;}
+[data-demo="demo2"] [data-kind="messages"] .system-record__value {color:#2b2d39;}
+[data-demo="demo2"] [data-kind="messages"] .system-records:empty {background:none;min-height:12px;}
+[data-demo="demo2"] .system-choice {background:#ededf4;border:0;margin:0!important;margin-top:auto!important;padding:9px 12px;border-radius:0 0 6px 6px;}
+[data-demo="demo2"] .system-choice__label {color:#413955;}
+[data-demo="demo2"] .system-choice__options button {background:#fafaff;color:#4f4562;border-color:#a29bb2;}
+[data-demo="demo2"] .system-choice__options button[aria-pressed="true"] {background:#54436a;color:#fff;border-color:#54436a;}
+
+/* Keep Sarah's incoming reply legible on the light reading pane. */
+[data-demo="demo2"] [data-kind="messages"] .system-record[data-key="reply"] {
+  width: 100%;
+  margin: 0;
+  padding: 9px 10px;
+  border: 0;
+  border-left: 3px solid #84749e;
+  border-radius: 3px;
+  background: #e9e5ef;
+}
+[data-demo="demo2"] [data-kind="messages"] [data-key="reply"] .system-record__value { color: #282133; }
+[data-demo="demo2"] [data-kind="messages"] [data-key="reply"] .system-record__label { color: #5c4d6e; }
+@media (min-width: 541px) {
+  [data-demo="demo2"] [data-kind="inbox"] .system-records { max-height: 175px; }
+}
+
+/* The review occupies the full width of the client file, above the activity records. */
+.system-board[data-demo="demo3"] {grid-template-columns:minmax(0,1fr) minmax(0,.92fr) minmax(0,1.18fr);grid-template-areas:"review review review" "file follow letters";align-items:start;background:#1e231e;}
+[data-demo="demo3"] > [data-kind="reviews"] {display:grid;grid-template-columns:minmax(115px,.38fr) minmax(0,1fr);gap:0 14px;align-content:center;position:relative;min-height:157px;padding:15px 19px;border-radius:4px;background:linear-gradient(112deg,#f8f5e9,#e8e2d2);box-shadow:0 2px 0 #bab39e;}
+[data-demo="demo3"] [data-kind="reviews"] .system-station__head {padding:0;align-self:end;border:0;}
+[data-demo="demo3"] [data-kind="reviews"] .system-station__state {padding:6px 0 0;grid-column:1;align-self:start;}
+[data-demo="demo3"] [data-kind="reviews"] .system-records {grid-column:2;grid-row:1/span 2;padding:0 4px 0 18px;border-left:1px solid #b7b19d;max-height:none;}
+[data-demo="demo3"] [data-kind="reviews"] [data-key="stars"] {display:flex;align-items:center;gap:8px;padding:0;}
+[data-demo="demo3"] [data-kind="reviews"] [data-key="stars"] .system-record__label {order:2;font:600 12px system-ui;}
+[data-demo="demo3"] [data-kind="reviews"] [data-key="stars"] .system-record__value {font:clamp(24px,4vw,39px)/1.05 Georgia,serif;letter-spacing:.05em;color:#876219;}
+[data-demo="demo3"] [data-kind="reviews"] [data-key="excerpt"] {padding:5px 0 0;}
+[data-demo="demo3"] [data-kind="reviews"] [data-key="excerpt"] .system-record__label {display:none;}
+[data-demo="demo3"] [data-kind="reviews"] [data-key="excerpt"] .system-record__value,.review-awaiting {font:normal clamp(22px,3.2vw,32px)/1.12 Georgia,serif;letter-spacing:-.025em;}
+.review-awaiting {grid-column:2;margin:3px 0 0;padding-left:18px;color:#706e61;border-left:1px solid #b7b19d;}
+[data-demo="demo3"] [data-kind="reviews"]:not([data-published]) .system-records {grid-row:1;}
+[data-demo="demo3"] [data-kind="reviews"] .review-awaiting {grid-row:2;}
+[data-demo="demo3"] .review-profile {padding:8px;}
+[data-demo="demo3"] > :is([data-kind="crm"],[data-kind="messages"],[data-kind="automation"]) {align-self:stretch;}
+@media(max-width:540px){
+  .system-board[data-demo="demo3"] {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"review review" "file follow" "letters letters";}
+  [data-demo="demo3"] > [data-kind="reviews"] {grid-template-columns:1fr auto;padding:10px 12px;min-height:123px;}
+  [data-demo="demo3"] [data-kind="reviews"] .system-station__state {grid-column:2;grid-row:1;padding:0;align-self:center;}
+  [data-demo="demo3"] [data-kind="reviews"] .system-records,[data-demo="demo3"] [data-kind="reviews"]:not([data-published]) .system-records {grid-column:1/-1;grid-row:2;border:0;padding:7px 0 0;}
+  [data-demo="demo3"] [data-kind="reviews"] .review-awaiting {grid-column:1/-1;grid-row:3;border:0;padding:0;}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html[data-playback="playing"] [data-demo="demo3"] [data-published] [data-key="stars"] .system-record__value {animation:review-stars-publish .65s ease-out both;}
+  @keyframes review-stars-publish {from {clip-path:inset(0 100% 0 0)} to {clip-path:inset(0 0 0 0)}}
+}

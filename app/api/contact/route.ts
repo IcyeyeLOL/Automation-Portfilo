@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { callRequestSubject, contactEmail } from "@/lib/contact";
 
 interface ContactPayload {
   name: string;
@@ -23,9 +24,9 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request body." }, { status: 400 });
   }
 
-  const { name, email, message } = body;
+  const { name, email, message } = body ?? {};
 
-  if (!name?.trim() || !email?.trim() || !message?.trim()) {
+  if (![name, email, message].every(value => typeof value === "string" && value.trim())) {
     return NextResponse.json({ error: "Name, email, and message are required." }, { status: 422 });
   }
 
@@ -34,22 +35,25 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Invalid email address." }, { status: 422 });
   }
 
+  const user = process.env.GMAIL_USER;
+  const pass = process.env.GMAIL_APP_PASSWORD;
+  if (!user || !pass) {
+    return NextResponse.json({ error: "Send this request from your email app." }, { status: 503 });
+  }
+
   const transporter = nodemailer.createTransport({
     host: "smtp.gmail.com",
     port: 465,
     secure: true,
-    auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_APP_PASSWORD,
-    },
+    auth: { user, pass },
   });
 
   try {
     await transporter.sendMail({
-      from: `"Portfolio Contact" <${process.env.GMAIL_USER}>`,
-      to: process.env.CONTACT_TO_EMAIL,
+      from: `"Portfolio Contact" <${user}>`,
+      to: process.env.CONTACT_TO_EMAIL || contactEmail,
       replyTo: email,
-      subject: `New message from ${name} — Portfolio`,
+      subject: `${callRequestSubject} — ${name}`,
       text: `Name: ${name}\nEmail: ${email}\n\n${message}`,
       html: `
         <div style="font-family:Inter,sans-serif;background:#0d0d0d;color:#fff;padding:32px;border-radius:12px;max-width:560px;">

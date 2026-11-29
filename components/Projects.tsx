@@ -1,12 +1,14 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
-import { useWindowWidth } from "../hooks/useWindowWidth";
+import { useCallback, useEffect, useRef, useState } from "react";
+import WorkflowDemo from "./WorkflowDemo";
+import styles from "./Projects.module.css";
 
 interface Project {
   id: number;
   title: string;
   description: string;
+  scenario: string;
   tags: string[];
   gradient: string;
   emoji: string;
@@ -19,8 +21,9 @@ const projects: Project[] = [
   {
     id: 1,
     title: "60-Second Reply",
+    scenario: "James messages about a commercial space while the agent is out at a showing.",
     description:
-      "Instantly responds to every new inquiry within 60 seconds via SMS or email — before your competition even sees the notification.",
+      "Send a prompt first reply when someone asks for a quote and add the inquiry to your customer list.",
     tags: ["Twilio", "OpenAI", "Webhooks", "CRM"],
     gradient: "linear-gradient(135deg, #1a0800 0%, #2d1400 60%, #1a0a00 100%)",
     emoji: "⚡",
@@ -31,8 +34,9 @@ const projects: Project[] = [
   {
     id: 2,
     title: "7-Day Follow-Up Machine",
+    scenario: "Sarah asks about a property. Book a showing from her first email or let the follow-ups run.",
     description:
-      "Runs a fully automated 7-day SMS + email drip sequence that keeps prospects warm until they're ready to buy.",
+      "Follow up when a lead goes quiet, then stop the sequence when they respond.",
     tags: ["n8n", "Twilio", "Gmail API", "Airtable"],
     gradient: "linear-gradient(135deg, #0d0618 0%, #1a0d2e 60%, #0f0820 100%)",
     emoji: "🔄",
@@ -43,8 +47,9 @@ const projects: Project[] = [
   {
     id: 3,
     title: "Review & Referral Robot",
+    scenario: "Sarah just closed on a property. Her agent marks the deal complete.",
     description:
-      "After every completed job or purchase, automatically sends review requests, captures feedback, and triggers referral ask sequences.",
+      "Ask for feedback after a completed job and send a referral request at a time you choose.",
     tags: ["Make.com", "Google Reviews", "Twilio", "HubSpot"],
     gradient: "linear-gradient(135deg, #181000 0%, #2e1f00 60%, #1c1400 100%)",
     emoji: "⭐",
@@ -55,8 +60,9 @@ const projects: Project[] = [
   {
     id: 4,
     title: "Lead Qualifier",
+    scenario: "Six inquiries arrive together. See who gets a call and who goes into follow-up.",
     description:
-      "AI-powered SMS bot that asks the right questions, scores leads by intent and readiness, and routes hot ones straight to your calendar.",
+      "Sort incoming inquiries and route them to a call or a follow-up.",
     tags: ["OpenAI", "Twilio", "Calendly API", "n8n"],
     gradient: "linear-gradient(135deg, #061206 0%, #0e2210 60%, #081508 100%)",
     emoji: "🎯",
@@ -67,8 +73,9 @@ const projects: Project[] = [
   {
     id: 5,
     title: "New Offer Blast",
+    scenario: "A new listing goes live at 9 a.m. Which buyers should hear about it?",
     description:
-      "The moment a new product, service, or promotion goes live, automatically blasts your entire list via SMS, email, and social — in under 2 minutes.",
+      "Send an offer to the right customer list from a single trigger.",
     tags: ["Zapier", "Twilio", "Mailchimp", "Webhook"],
     gradient: "linear-gradient(135deg, #001418 0%, #002028 60%, #001a20 100%)",
     emoji: "📣",
@@ -79,8 +86,9 @@ const projects: Project[] = [
   {
     id: 6,
     title: "No-Show Eliminator",
+    scenario: "Alex has a consultation tomorrow at 2 p.m. Choose how to reply to the reminder.",
     description:
-      "Sends smart reminder and confirmation sequences before every appointment and auto-reschedules no-shows without any manual effort.",
+      "See how a confirmation or a new time changes the customer message and your team’s calendar.",
     tags: ["Twilio", "Calendly", "n8n", "OpenAI"],
     gradient: "linear-gradient(135deg, #180000 0%, #2e0000 60%, #200005 100%)",
     emoji: "🚫",
@@ -91,8 +99,9 @@ const projects: Project[] = [
   {
     id: 7,
     title: "Dead Lead Reviver",
+    scenario: "James last spoke with the team 91 days ago. A check-in brings his inquiry back.",
     description:
-      "Re-engages cold contacts from your CRM with a personalized AI message sequence timed for when they're most likely to respond.",
+      "Reach out to inactive contacts and see who wants to talk again.",
     tags: ["Claude API", "HubSpot", "Twilio", "Make.com"],
     gradient: "linear-gradient(135deg, #150a00 0%, #261500 60%, #1a1000 100%)",
     emoji: "💀",
@@ -103,8 +112,9 @@ const projects: Project[] = [
   {
     id: 8,
     title: "Event Follow-Up System",
+    scenario: "An open house just ended. Twenty-four visitors signed in with different interests.",
     description:
-      "Captures attendee data at any event or webinar and immediately launches a personalized follow-up sequence for every participant.",
+      "Send attendees a personalized follow-up tied to an event.",
     tags: ["Airtable", "Twilio", "OpenAI", "Zapier"],
     gradient: "linear-gradient(135deg, #000a18 0%, #00102e 60%, #000d22 100%)",
     emoji: "🎟️",
@@ -115,8 +125,9 @@ const projects: Project[] = [
   {
     id: 9,
     title: "Long-Term Lead Nurture",
+    scenario: "Marcus asks what his home is worth. Follow the next two weeks of his conversation.",
     description:
-      "Long-term AI nurture sequence for cold prospects — sends relevant updates, value-add content, and periodic check-ins until they're ready to buy.",
+      "Send timely updates so contacts can re-engage when they’re ready.",
     tags: ["n8n", "Claude API", "Gmail API", "HubSpot"],
     gradient: "linear-gradient(135deg, #0a0018 0%, #150030 60%, #0d0020 100%)",
     emoji: "📈",
@@ -126,20 +137,24 @@ const projects: Project[] = [
   },
 ];
 
-function ProjectCard({ project }: { project: Project }) {
-  const [hovered, setHovered] = useState(false);
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const cardRef = useRef<HTMLDivElement>(null);
+type ProjectCardProps = {
+  project: Project;
+  onRun: (project: Project) => void;
+};
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
+function ProjectCard({ project, onRun }: ProjectCardProps) {
+  const [hovered, setHovered] = useState(false);
+  const [keyboardFocused, setKeyboardFocused] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
     setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
   return (
-    <div
-      ref={cardRef}
+    <article
+      className={styles.card}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       onMouseMove={handleMouseMove}
@@ -148,8 +163,10 @@ function ProjectCard({ project }: { project: Project }) {
           ? `radial-gradient(280px circle at ${mousePos.x}px ${mousePos.y}px, rgba(${project.accentRgb}, 0.07) 0%, transparent 70%), var(--bg-card)`
           : "var(--bg-card)",
         border: `1px solid ${hovered ? project.accentColor : "var(--border)"}`,
-        borderRadius: 16,
         overflow: "hidden",
+        position: "relative",
+        outline: keyboardFocused ? "2px solid var(--accent)" : undefined,
+        outlineOffset: 3,
         transition: "border-color 0.25s, box-shadow 0.25s, transform 0.25s",
         boxShadow: hovered
           ? `0 0 30px rgba(${project.accentRgb}, 0.2), 0 8px 30px rgba(0,0,0,0.4)`
@@ -162,13 +179,12 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {/* Banner */}
       <div
+        className={styles.thumbnail}
         style={{
-          height: 190,
           background: project.gradient,
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          fontSize: "3rem",
           position: "relative",
           overflow: "hidden",
           flexShrink: 0,
@@ -201,6 +217,8 @@ function ProjectCard({ project }: { project: Project }) {
 
         {/* Number badge */}
         <div
+          className={styles.number}
+          aria-hidden="true"
           style={{
             position: "absolute",
             top: 12,
@@ -210,7 +228,6 @@ function ProjectCard({ project }: { project: Project }) {
             borderRadius: "50%",
             background: "rgba(0,0,0,0.5)",
             border: `1px solid rgba(${project.accentRgb}, 0.4)`,
-            display: "flex",
             alignItems: "center",
             justifyContent: "center",
             fontSize: "0.65rem",
@@ -222,8 +239,10 @@ function ProjectCard({ project }: { project: Project }) {
           {String(project.id).padStart(2, "0")}
         </div>
 
-        {/* Live badge */}
+        {/* Demo badge */}
         <div
+          className={styles.badge}
+          aria-hidden="true"
           style={{
             position: "absolute",
             top: 12,
@@ -238,16 +257,15 @@ function ProjectCard({ project }: { project: Project }) {
             border: `1px solid rgba(${project.accentRgb}, 0.35)`,
           }}
         >
-          ● Live
+          ● Demo
         </div>
       </div>
 
       {/* Content */}
-      <div style={{ padding: "18px 20px 20px", display: "flex", flexDirection: "column", flex: 1 }}>
+      <div className={styles.content}>
         <h3
+          className={styles.title}
           style={{
-            margin: "0 0 8px",
-            fontSize: "0.975rem",
             fontWeight: 700,
             color: "var(--text-primary)",
             letterSpacing: "-0.01em",
@@ -256,11 +274,8 @@ function ProjectCard({ project }: { project: Project }) {
           {project.title}
         </h3>
         <p
+          className={styles.description}
           style={{
-            margin: "0 0 16px",
-            fontSize: "0.8rem",
-            color: "var(--text-muted)",
-            lineHeight: 1.65,
             flex: 1,
           }}
         >
@@ -268,7 +283,7 @@ function ProjectCard({ project }: { project: Project }) {
         </p>
 
         {/* Tags */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 5, marginBottom: 16 }}>
+        <div className={styles.tags}>
           {project.tags.map((tag) => (
             <span
               key={tag}
@@ -290,40 +305,61 @@ function ProjectCard({ project }: { project: Project }) {
           ))}
         </div>
 
-        {/* View Demo link */}
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
+        <span
+          aria-hidden="true"
+          className={styles.play}
           style={{
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            padding: "9px 14px",
-            borderRadius: 10,
             border: `1px solid rgba(${project.accentRgb}, ${hovered ? "0.5" : "0.2"})`,
             background: `rgba(${project.accentRgb}, ${hovered ? "0.12" : "0.05"})`,
             color: project.accentColor,
             textDecoration: "none",
-            fontSize: "0.8rem",
             fontWeight: 600,
             transition: "background 0.2s, border-color 0.2s",
             letterSpacing: "0.01em",
           }}
         >
-          <span>View Demo</span>
-          <span style={{ fontSize: "1rem", transition: "transform 0.2s", transform: hovered ? "translateX(3px)" : "translateX(0)" }}>→</span>
-        </a>
+          <span>Run demo</span>
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
+            <path d="M4.5 2.5a.5.5 0 0 0-.75.43v10.14a.5.5 0 0 0 .75.43l8.5-5.07a.5.5 0 0 0 0-.86z" />
+          </svg>
+        </span>
       </div>
-    </div>
+      <button
+        type="button"
+        aria-label={"Run demo: " + project.title}
+        aria-haspopup="dialog"
+        onClick={(event) => {
+          event.currentTarget.focus({ preventScroll: true });
+          onRun(project);
+        }}
+        onFocus={(event) => setKeyboardFocused(event.currentTarget.matches(":focus-visible"))}
+        onBlur={() => setKeyboardFocused(false)}
+        style={{
+          position: "absolute",
+          inset: 0,
+          zIndex: 2,
+          width: "100%",
+          border: 0,
+          borderRadius: "inherit",
+          background: "transparent",
+          cursor: "pointer",
+        }}
+      />
+    </article>
   );
 }
 
 export default function Projects() {
+  const [activeDemo, setActiveDemo] = useState<Project | null>(null);
   const [triggered, setTriggered] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const width = useWindowWidth();
-  const gridCols = width > 0 ? (width < 640 ? 1 : width < 1024 ? 2 : 3) : 3;
+
+  const closeDemo = useCallback(() => {
+    setActiveDemo(null);
+  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -338,17 +374,18 @@ export default function Projects() {
     <section
       ref={sectionRef}
       id="projects"
+      className={styles.section}
+      aria-labelledby="projects-title"
       style={{
-        padding: "64px 5%",
         maxWidth: 1440,
         margin: "0 auto",
       }}
     >
       {/* Section header */}
-      <div style={{ marginBottom: 48 }}>
+      <div className={styles.heading}>
         <div
+          className={styles.eyebrow}
           style={{
-            display: "inline-flex",
             alignItems: "center",
             gap: 8,
             padding: "4px 14px",
@@ -363,9 +400,10 @@ export default function Projects() {
             marginBottom: 16,
           }}
         >
-          □ Projects
+          □ Demos
         </div>
         <h2
+          id="projects-title"
           style={{
             fontSize: "clamp(1.5rem, 3vw, 2.2rem)",
             fontWeight: 800,
@@ -384,32 +422,27 @@ export default function Projects() {
             maxWidth: 500,
           }}
         >
-          Each system solves a real business problem — more replies, more booked calls,
-          fewer leads falling through the cracks.
+          Run a demo right here to watch the messages, decisions, and handoffs behind each workflow.
         </p>
       </div>
 
       {/* Responsive Grid */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: `repeat(${gridCols}, 1fr)`,
-          gap: 28,
-        }}
-      >
+      <div className={styles.grid}>
         {projects.map((project, i) => (
           <div
             key={project.id}
+            className="project-tile"
             style={{
               opacity: triggered ? 1 : 0,
               transform: triggered ? "translateY(0)" : "translateY(40px)",
               transition: `opacity 0.65s cubic-bezier(0.16,1,0.3,1) ${i * 70}ms, transform 0.65s cubic-bezier(0.16,1,0.3,1) ${i * 70}ms`,
             }}
           >
-            <ProjectCard project={project} />
+            <ProjectCard project={project} onRun={setActiveDemo} />
           </div>
         ))}
       </div>
+      {activeDemo && <WorkflowDemo demo={activeDemo} onClose={closeDemo} />}
     </section>
   );
 }

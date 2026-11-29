@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { useWindowWidth } from "../hooks/useWindowWidth";
+import styles from "./Hero.module.css";
 
 const GithubIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
@@ -21,16 +21,16 @@ const InstagramIcon = () => (
 );
 
 const CODE_LINES = [
-  { text: "// Workflow Automation", color: "#6c7086" },
-  { text: "const onTrigger = async (contact) => {", color: "#cdd6f4" },
-  { text: '  const msg = await ai.compose({', color: "#cdd6f4" },
-  { text: '    template: "follow_up",', color: "#a6e3a1" },
-  { text: "    context: contact.history,", color: "#cdd6f4" },
-  { text: "  });", color: "#cdd6f4" },
-  { text: "  await notify.send(contact.email, msg);", color: "#cdd6f4" },
-  { text: '  await crm.tag(contact.id, "contacted");', color: "#cdd6f4" },
-  { text: "  return { sent: true };", color: "#cdd6f4" },
-  { text: "};", color: "#cdd6f4" },
+  { text: "// Workflow Automation", color: "#a7b0c0" },
+  { text: "const onTrigger = async (contact) => {", color: "#e0e6f3" },
+  { text: '  const msg = await ai.compose({', color: "#e0e6f3" },
+  { text: '    template: "follow_up",', color: "#b9edaa" },
+  { text: "    context: contact.history,", color: "#e0e6f3" },
+  { text: "  });", color: "#e0e6f3" },
+  { text: "  await notify.send(contact.email, msg);", color: "#e0e6f3" },
+  { text: '  await crm.tag(contact.id, "contacted");', color: "#e0e6f3" },
+  { text: "  return { sent: true };", color: "#e0e6f3" },
+  { text: "};", color: "#e0e6f3" },
 ];
 
 const TYPED_WORDS = [
@@ -50,9 +50,6 @@ export default function Hero() {
   const [wordIdx, setWordIdx] = useState(0);
   const [charIdx, setCharIdx] = useState(0);
   const [deleting, setDeleting] = useState(false);
-
-  const width = useWindowWidth();
-  const isMobile = width > 0 && width < 768;
 
   // Entrance
   useEffect(() => {
@@ -115,34 +112,22 @@ export default function Hero() {
   return (
     <section
       id="home"
+      className={styles.hero}
       style={{
-        minHeight: "100vh",
         display: "flex",
-        alignItems: isMobile ? "flex-start" : "center",
-        flexDirection: isMobile ? "column" : "row",
-        padding: isMobile ? "88px 5% 48px" : "80px 5% 48px",
         maxWidth: 1440,
         margin: "0 auto",
-        gap: isMobile ? 36 : 60,
       }}
     >
       {/* ── Left column ── */}
-      <div
-        style={{
-          flex: isMobile ? "none" : "0 0 52%",
-          width: isMobile ? "100%" : undefined,
-          display: "flex",
-          flexDirection: "column",
-          gap: 22,
-        }}
-      >
+      <div className={styles.intro}>
         {/* Avatar + status */}
-        <div style={{ ...shownLeft(100), display: "flex", alignItems: "center", gap: 14 }}>
-          <div style={{ position: "relative", width: 80, height: 80, flexShrink: 0 }}>
+        <div className={styles.profile} style={{ ...shownLeft(100), display: "flex", alignItems: "center" }}>
+          <div className={styles.avatar} style={{ position: "relative", flexShrink: 0 }}>
             <div
               style={{
-                width: 80,
-                height: 80,
+                width: "100%",
+                height: "100%",
                 borderRadius: "50%",
                 overflow: "hidden",
                 border: "2px solid var(--accent)",
@@ -175,7 +160,7 @@ export default function Hero() {
           </div>
           <div>
             <div style={{ fontWeight: 700, fontSize: "0.95rem" }}>Olakunle Ajani</div>
-            <div style={{ fontSize: "0.78rem", color: "var(--text-muted)" }}>
+            <div className={styles.profileStatus}>
               Automation Engineer · Available for work
             </div>
           </div>
@@ -184,62 +169,64 @@ export default function Hero() {
         {/* Headline */}
         <div style={shownLeft(200)}>
           <h1
+            className={styles.headline}
+            aria-label="I automate lead follow-ups, outreach, and appointment reminders for growing businesses"
             style={{
-              fontSize: "clamp(2.6rem, 4.8vw, 4.2rem)",
               fontWeight: 800,
-              lineHeight: 1.1,
               letterSpacing: "-0.035em",
             }}
           >
             I automate{" "}
             <span
+              aria-hidden="true"
+              className={styles.typed}
               style={{
                 color: "var(--accent)",
                 textShadow: "0 0 30px rgba(57,255,110,0.35)",
-                display: "inline-block",
                 minWidth: "2ch",
               }}
             >
-              {TYPED_WORDS[wordIdx].slice(0, charIdx)}
-              <span
-                style={{
-                  display: "inline-block",
-                  width: 2,
-                  height: "0.9em",
-                  background: "var(--accent)",
-                  marginLeft: 2,
-                  verticalAlign: "middle",
-                  animation: "blink 1s step-end infinite",
-                }}
-              />
+              <span className={TYPED_WORDS[wordIdx] === "appointment reminders" ? styles.longPhrase : undefined}>
+                {TYPED_WORDS[wordIdx].slice(0, charIdx)}
+                <span
+                  style={{
+                    display: "inline-block",
+                    width: 2,
+                    height: "0.9em",
+                    background: "var(--accent)",
+                    marginLeft: 2,
+                    verticalAlign: "middle",
+                    animation: "blink 1s step-end infinite",
+                  }}
+                />
+              </span>
             </span>
             <br />
-            for growing businesses.
+            <span className={styles.headlineEnding}>for growing businesses.</span>
           </h1>
         </div>
 
         {/* Sub */}
         <div style={shownLeft(300)}>
           <p
+            className={styles.description}
             style={{
-              fontSize: "1.15rem",
               color: "var(--text-muted)",
-              lineHeight: 1.72,
               maxWidth: 520,
             }}
           >
-            I build SMS bots, AI follow-up machines, and automated workflows that
-            run 24/7 — so your business keeps moving without lifting a finger.
+            I build SMS bots, AI follow-ups, and workflows that keep your
+            business moving around the clock.
           </p>
         </div>
 
         {/* CTA + socials */}
         <div
+          className={styles.actions}
           style={{
             ...shownLeft(400),
             display: "flex",
             alignItems: "center",
-            gap: 20,
             flexWrap: "wrap",
           }}
         >
@@ -249,7 +236,6 @@ export default function Hero() {
               display: "inline-flex",
               alignItems: "center",
               gap: 8,
-              padding: "11px 26px",
               borderRadius: 9999,
               border: "1.5px solid var(--accent)",
               color: "var(--accent)",
@@ -275,7 +261,7 @@ export default function Hero() {
             ✉ Contact me
           </a>
 
-          <div style={{ display: "flex", gap: 18 }}>
+          <div className={styles.socials}>
             {[
               { icon: <GithubIcon />, href: "https://github.com/IcyeyeLOL", label: "GitHub" },
               { icon: <LinkedinIcon />, href: "https://www.linkedin.com/in/olakunleajani/", label: "LinkedIn" },
@@ -311,11 +297,9 @@ export default function Hero() {
 
         {/* Stats strip */}
         <div
+          className={styles.stats}
           style={{
             ...shownLeft(500),
-            display: "flex",
-            gap: isMobile ? 20 : 28,
-            flexWrap: "wrap",
             paddingTop: 8,
             borderTop: "1px solid var(--border)",
           }}
@@ -327,8 +311,8 @@ export default function Hero() {
           ].map(({ val, label }) => (
             <div key={label}>
               <div
+                className={styles.statValue}
                 style={{
-                  fontSize: "1.9rem",
                   fontWeight: 800,
                   color: "var(--accent)",
                   lineHeight: 1,
@@ -337,7 +321,7 @@ export default function Hero() {
               >
                 {val}
               </div>
-              <div style={{ fontSize: "0.72rem", color: "var(--text-muted)", marginTop: 3 }}>
+              <div className={styles.statLabel}>
                 {label}
               </div>
             </div>
@@ -347,19 +331,24 @@ export default function Hero() {
 
       {/* ── Right column ── */}
       <div
+        className={styles.visual}
         style={{
           flex: 1,
-          width: isMobile ? "100%" : undefined,
+          minWidth: 0,
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           gap: 20,
         }}
       >
-        {/* Code card with float + slide-in */}
+        {/* Code card with slide-in and float */}
         <div
           style={{
-            ...shownRight(isMobile ? 400 : 300),
+            ...shownRight(300),
+            transitionDelay: "var(--terminal-delay)",
+            transform: mounted ? "none" : "translateX(30px)",
+            position: "relative",
+            animation: mounted ? "terminalFloat 6s 1.2s infinite" : "none",
             width: "100%",
             maxWidth: 540,
             background: "var(--bg-card)",
@@ -368,17 +357,15 @@ export default function Hero() {
             overflow: "hidden",
             boxShadow:
               "0 0 0 1px rgba(57,255,110,0.06), 0 20px 60px rgba(0,0,0,0.5)",
-            animation: mounted ? "float 6s ease-in-out infinite" : "none",
-            animationDelay: "1.2s",
           }}
         >
           {/* Terminal bar */}
           <div
+            className={styles.terminalBar}
             style={{
               display: "flex",
               alignItems: "center",
               gap: 6,
-              padding: "11px 16px",
               borderBottom: "1px solid var(--border)",
               background: "rgba(255,255,255,0.025)",
             }}
@@ -389,8 +376,8 @@ export default function Hero() {
             <span
               style={{
                 marginLeft: 10,
-                fontSize: "0.72rem",
-                color: "var(--text-muted)",
+                fontSize: "0.78rem",
+                color: "#b8b8b8",
                 fontFamily: "monospace",
               }}
             >
@@ -399,8 +386,8 @@ export default function Hero() {
             <span
               style={{
                 marginLeft: "auto",
-                fontSize: "0.68rem",
-                color: "rgba(57,255,110,0.6)",
+                fontSize: "0.72rem",
+                color: "var(--accent)",
                 fontFamily: "monospace",
               }}
             >
@@ -408,70 +395,68 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Code lines — animate in one by one */}
           <pre
+            className={styles.code}
             style={{
               margin: 0,
-              padding: "18px 20px",
-              fontFamily: "'Fira Code', 'Cascadia Code', 'Consolas', monospace",
-              fontSize: "0.76rem",
-              lineHeight: 1.75,
-              color: "#cdd6f4",
-              overflowX: "auto",
-              minHeight: 200,
+              fontFamily: '"Cascadia Mono", Consolas, ui-monospace, monospace',
+              whiteSpace: "pre-wrap",
+              overflowWrap: "anywhere",
             }}
           >
-            {CODE_LINES.slice(0, visibleLines).map((line, i) => (
-              <div
-                key={i}
-                style={{
-                  color: line.color,
-                  animation: `codeLine 0.25s ease forwards`,
-                  opacity: 1,
-                }}
-              >
-                {line.text}
-              </div>
-            ))}
-            {visibleLines < CODE_LINES.length && (
-              <span
-                style={{
-                  display: "inline-block",
-                  width: 6,
-                  height: "0.8em",
-                  background: "var(--accent)",
-                  verticalAlign: "middle",
-                  animation: "blink 0.8s step-end infinite",
-                }}
-              />
-            )}
+            <code style={{ font: "inherit" }}>
+              {CODE_LINES.slice(0, visibleLines).map((line) => (
+                <span
+                  key={line.text}
+                  style={{
+                    display: "block",
+                    color: line.color,
+                    animation: "codeLine 0.25s ease",
+                  }}
+                >
+                  {line.text}
+                </span>
+              ))}
+              {visibleLines < CODE_LINES.length && (
+                <span
+                  aria-hidden="true"
+                  style={{
+                    display: "inline-block",
+                    width: 6,
+                    height: "0.8em",
+                    background: "var(--accent)",
+                    verticalAlign: "middle",
+                    animation: "blink 0.8s step-end infinite",
+                  }}
+                />
+              )}
+            </code>
           </pre>
         </div>
 
         {/* Profile photo - hidden on mobile since avatar is already shown */}
-        {!isMobile && (
-          <div
-            style={{
-              ...shownRight(500),
-              width: 180,
-              height: 180,
-              borderRadius: "50%",
-              overflow: "hidden",
-              border: "3px solid var(--accent)",
-              boxShadow: "0 0 50px rgba(57,255,110,0.3)",
-              flexShrink: 0,
-            }}
-          >
-            <Image
-              src="/kunle-face.png"
-              alt="Olakunle Ajani"
-              width={180}
-              height={180}
-              style={{ objectFit: "cover", width: "100%", height: "100%" }}
-              priority
-            />
-          </div>
-        )}
+        <div
+          className={styles.portrait}
+          style={{
+            ...shownRight(500),
+            width: 180,
+            height: 180,
+            borderRadius: "50%",
+            overflow: "hidden",
+            border: "3px solid var(--accent)",
+            boxShadow: "0 0 50px rgba(57,255,110,0.3)",
+            flexShrink: 0,
+          }}
+        >
+          <Image
+            src="/kunle-face.png"
+            alt="Olakunle Ajani"
+            width={180}
+            height={180}
+            style={{ objectFit: "cover", width: "100%", height: "100%" }}
+            priority
+          />
+        </div>
       </div>
     </section>
   );

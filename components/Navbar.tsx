@@ -3,16 +3,18 @@
 import { useState, useEffect } from "react";
 import { useWindowWidth } from "../hooks/useWindowWidth";
 
+const demosLink = { label: "Demos", href: "#projects" };
+
 const navLinks = [
   { label: "Home", href: "#home" },
-  { label: "Projects", href: "#projects" },
+  demosLink,
   { label: "Contact me", href: "#contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [progress, setProgress] = useState(0);
-  const [active, setActive] = useState("Home");
+  const [active, setActive] = useState("#home");
   const [entered, setEntered] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -20,6 +22,10 @@ export default function Navbar() {
   const isMobile = width > 0 && width < 768;
 
   useEffect(() => {
+    const updateActive = () => {
+      const { hash } = window.location;
+      setActive(navLinks.find(({ href }) => href === hash)?.href ?? "#home");
+    };
     const t = setTimeout(() => setEntered(true), 80);
     const onScroll = () => {
       setScrolled(window.scrollY > 20);
@@ -27,9 +33,12 @@ export default function Navbar() {
       const max = el.scrollHeight - el.clientHeight;
       setProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
     };
+    updateActive();
+    window.addEventListener("hashchange", updateActive);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       clearTimeout(t);
+      window.removeEventListener("hashchange", updateActive);
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
@@ -106,7 +115,7 @@ export default function Navbar() {
           <ul style={{ display: "flex", gap: 36, listStyle: "none" }}>
             {navLinks.map(({ label, href }, i) => (
               <li
-                key={label}
+                key={href}
                 style={{
                   opacity: entered ? 1 : 0,
                   transform: entered ? "translateY(0)" : "translateY(-8px)",
@@ -115,13 +124,13 @@ export default function Navbar() {
               >
                 <a
                   href={href}
-                  onClick={() => setActive(label)}
+                  aria-current={active === href ? "location" : undefined}
                   style={{
                     textDecoration: "none",
                     fontSize: "0.875rem",
                     fontWeight: 500,
                     color:
-                      active === label ? "var(--accent)" : "var(--text-muted)",
+                      active === href ? "var(--accent)" : "var(--text-muted)",
                     transition: "color 0.2s",
                     position: "relative",
                     paddingBottom: 4,
@@ -132,11 +141,11 @@ export default function Navbar() {
                   }
                   onMouseLeave={(e) =>
                     ((e.currentTarget as HTMLAnchorElement).style.color =
-                      active === label ? "var(--accent)" : "var(--text-muted)")
+                      active === href ? "var(--accent)" : "var(--text-muted)")
                   }
                 >
                   {label}
-                  {active === label && (
+                  {active === href && (
                     <span
                       style={{
                         position: "absolute",
@@ -156,58 +165,83 @@ export default function Navbar() {
           </ul>
         )}
 
-        {/* Hamburger button - mobile only */}
         {isMobile && (
-          <button
-            onClick={() => setMenuOpen((v) => !v)}
-            aria-label={menuOpen ? "Close menu" : "Open menu"}
-            style={{
-              background: "transparent",
-              border: "none",
-              cursor: "pointer",
-              color: "var(--text-primary)",
-              display: "flex",
-              flexDirection: "column",
-              gap: 5,
-              padding: 8,
-            }}
-          >
-            <span
+          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+            {!menuOpen && (
+              <a
+                href={demosLink.href}
+                aria-current={active === demosLink.href ? "location" : undefined}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  minHeight: 44,
+                  padding: "0 6px",
+                  color: active === demosLink.href ? "var(--accent)" : "var(--text-primary)",
+                  textDecoration: "none",
+                  fontSize: "0.875rem",
+                  fontWeight: 600,
+                }}
+              >
+                {demosLink.label}
+              </a>
+            )}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((v) => !v)}
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              aria-expanded={menuOpen}
               style={{
-                display: "block",
-                width: 22,
-                height: 2,
-                background: "currentColor",
-                borderRadius: 2,
-                transition: "transform 0.25s, opacity 0.25s",
-                transform: menuOpen ? "translateY(7px) rotate(45deg)" : "none",
+                background: "transparent",
+                border: "none",
+                cursor: "pointer",
+                color: "var(--text-primary)",
+                display: "flex",
+                flexDirection: "column",
+                gap: 5,
+                alignItems: "center",
+                justifyContent: "center",
+                minWidth: 44,
+                minHeight: 44,
+                padding: 8,
               }}
-            />
-            <span
-              style={{
-                display: "block",
-                width: 22,
-                height: 2,
-                background: "currentColor",
-                borderRadius: 2,
-                transition: "opacity 0.25s",
-                opacity: menuOpen ? 0 : 1,
-              }}
-            />
-            <span
-              style={{
-                display: "block",
-                width: 22,
-                height: 2,
-                background: "currentColor",
-                borderRadius: 2,
-                transition: "transform 0.25s, opacity 0.25s",
-                transform: menuOpen
-                  ? "translateY(-7px) rotate(-45deg)"
-                  : "none",
-              }}
-            />
-          </button>
+            >
+              <span
+                style={{
+                  display: "block",
+                  width: 22,
+                  height: 2,
+                  background: "currentColor",
+                  borderRadius: 2,
+                  transition: "transform 0.25s, opacity 0.25s",
+                  transform: menuOpen ? "translateY(7px) rotate(45deg)" : "none",
+                }}
+              />
+              <span
+                style={{
+                  display: "block",
+                  width: 22,
+                  height: 2,
+                  background: "currentColor",
+                  borderRadius: 2,
+                  transition: "opacity 0.25s",
+                  opacity: menuOpen ? 0 : 1,
+                }}
+              />
+              <span
+                style={{
+                  display: "block",
+                  width: 22,
+                  height: 2,
+                  background: "currentColor",
+                  borderRadius: 2,
+                  transition: "transform 0.25s, opacity 0.25s",
+                  transform: menuOpen
+                    ? "translateY(-7px) rotate(-45deg)"
+                    : "none",
+                }}
+              />
+            </button>
+          </div>
         )}
       </div>
 
@@ -223,19 +257,17 @@ export default function Navbar() {
         >
           {navLinks.map(({ label, href }) => (
             <a
-              key={label}
+              key={href}
               href={href}
-              onClick={() => {
-                setActive(label);
-                setMenuOpen(false);
-              }}
+              aria-current={active === href ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}
               style={{
                 display: "block",
                 padding: "14px 0",
                 textDecoration: "none",
                 fontSize: "1rem",
                 fontWeight: 500,
-                color: active === label ? "var(--accent)" : "var(--text-primary)",
+                color: active === href ? "var(--accent)" : "var(--text-primary)",
                 borderBottom: "1px solid var(--border)",
               }}
             >

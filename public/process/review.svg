@@ -1,0 +1,32 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="180" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Editable artwork" clip-path="url(#clip0_0_4)">
+  <g id="canvas">
+    <path id="Vector" d="M320 0H0V180H320V0Z" fill="#121C16"/>
+    <g id="Group" opacity="0.48">
+    <g id="Vector_2">
+    <path d="M0 36H320ZM0 72H320ZM0 108H320ZM0 144H320ZM40 0V180ZM80 0V180ZM120 0V180ZM160 0V180ZM200 0V180ZM240 0V180ZM280 0V180Z" fill="black"/>
+    <path d="M0 36H320M0 72H320M0 108H320M0 144H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2C4633"/>
+    </g>
+    </g>
+  </g>
+  <g id="review-baseline">
+    <path id="Vector_3" d="M131 54H65C58.9249 54 54 58.9249 54 65V117C54 123.075 58.9249 128 65 128H131C137.075 128 142 123.075 142 117V65C142 58.9249 137.075 54 131 54Z" fill="#21392A" stroke="#54705A"/>
+    <path id="Vector_5" d="M72 78H93M72 91H114M72 104H104" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#54705A"/>
+  </g>
+  <g id="review-bracket">
+    <path id="Vector_7" d="M97 136V147H222V136M160 147V159" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" stroke="#54705A"/>
+  </g>
+  <g id="review-arrow">
+    <path id="Vector_8" d="M151 90H169M163 96L169 90L163 84" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" stroke="#DEEFDF"/>
+  </g>
+  <g id="review-result">
+    <path id="Vector_4" d="M255 54H189C182.925 54 178 58.9249 178 65V117C178 123.075 182.925 128 189 128H255C261.075 128 266 123.075 266 117V65C266 58.9249 261.075 54 255 54Z" fill="#2A5135" stroke-width="1.8" stroke="#82FA9A"/>
+    <path id="Vector_6" d="M196 78H228M196 91H245M196 104H232" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke="#82FA9A"/>
+  </g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="320" height="180" fill="white"/>
+</clipPath>
+</defs>
+</svg>

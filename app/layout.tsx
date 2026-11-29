@@ -10,7 +10,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Olakunle Ajani — Automation Engineer",
   description:
-    "I build automation systems that handle lead follow-up, AI messaging, appointment booking, and CRM integrations — so your business runs 24/7 without lifting a finger.",
+    "Business automation for lead replies, follow-up, appointments, and customer handoffs. See the process, try a demo, and request a free intro call.",
 };
 
 export default function RootLayout({

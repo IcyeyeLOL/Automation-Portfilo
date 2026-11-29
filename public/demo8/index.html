@@ -88,8 +88,12 @@
   .btn-ghost:hover{border-color:#444;color:#ccc}
 
   .play-wrap{text-align:center;margin-bottom:40px}
-  #playBtn{background:#2563eb;color:#fff;border:none;border-radius:50px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,transform .1s,box-shadow .2s;touch-action:manipulation;font-family:inherit}
-  #playBtn:hover{background:#1d4ed8;transform:scale(1.02);box-shadow:0 0 24px rgba(96,165,250,0.25)}
+  .nav-bar a.nav-back{color:#aaa}
+  .hero-run{display:inline-block;text-decoration:none}
+  .hero-run:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  #workflow-demo{scroll-margin-top:48px}
+  #playBtn,.hero-run{background:#2563eb;color:#fff;border:none;border-radius:50px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,transform .1s,box-shadow .2s;touch-action:manipulation;font-family:inherit}
+  #playBtn:hover,.hero-run:hover{background:#1d4ed8;transform:scale(1.02);box-shadow:0 0 24px rgba(96,165,250,0.25)}
   #playBtn:disabled{background:#333;color:#666;cursor:default;transform:none;box-shadow:none}
   .progress-bar{height:3px;background:#1a1a1a;border-radius:3px;margin-bottom:32px;overflow:hidden}
   .progress-fill{height:100%;background:#60a5fa;width:0%;transition:width .3s}
@@ -107,27 +111,29 @@
     .cta-buttons .btn,.cta-buttons .btn-ghost{text-align:center;margin-left:0}
   }
 </style>
+<script src="/demo-embed.js"></script>
 </head>
 <body>
 
 <nav class="nav-bar">
-  <a href="/" class="nav-back">← Portfolio</a>
+  <a href="/#projects" class="nav-back">← Back to demos</a>
   <div class="nav-divider"></div>
-  <a href="/demo" class="demo-link">1: 60s Reply</a>
-  <a href="/demo2" class="demo-link">2: Follow-Up</a>
-  <a href="/demo3" class="demo-link">3: Reviews</a>
-  <a href="/demo4" class="demo-link">4: Qualifier</a>
-  <a href="/demo5" class="demo-link">5: Listing Blast</a>
-  <a href="/demo6" class="demo-link">6: No-Shows</a>
-  <a href="/demo7" class="demo-link">7: Dead Leads</a>
-  <a href="/demo8" class="demo-link active">8: Open House</a>
-  <a href="/demo9" class="demo-link">9: Seller Leads</a>
+  <a href="/demo/index.html" class="demo-link">1: 60s Reply</a>
+  <a href="/demo2/index.html" class="demo-link">2: Follow-Up</a>
+  <a href="/demo3/index.html" class="demo-link">3: Reviews</a>
+  <a href="/demo4/index.html" class="demo-link">4: Qualifier</a>
+  <a href="/demo5/index.html" class="demo-link">5: Listing Blast</a>
+  <a href="/demo6/index.html" class="demo-link">6: No-Shows</a>
+  <a href="/demo7/index.html" class="demo-link">7: Dead Leads</a>
+  <a href="/demo8/index.html" class="demo-link active">8: Open House</a>
+  <a href="/demo9/index.html" class="demo-link">9: Seller Leads</a>
 </nav>
 
 <div class="hero">
-  <div class="tag">Live Demo</div>
+  <div class="tag">Sample simulation</div>
   <h1>24 people walked through.<br><span>0 got a follow-up.</span></h1>
   <p>Open houses fill a sign-in sheet and nothing else. Here's how every visitor gets a personalized follow-up within 1 hour of leaving — automatically.</p>
+  <a class="hero-run" href="#workflow-demo" onclick="runDemo()">Run demo</a>
 </div>
 
 <div class="split">
@@ -157,13 +163,13 @@
   </div>
 </div>
 
-<div class="demo-section">
+<div class="demo-section" id="workflow-demo" tabindex="-1">
   <div class="section-label">Watch the open house sequence fire</div>
   <h2>Open house ends at 1pm. Watch all 24 visitors get followed up by 2pm.</h2>
   <p>Digital sign-in on an iPad. Every visitor triggers an instant personalized sequence — no manual work, no lost leads, no forgotten sign-in sheets.</p>
   <div class="play-wrap"><button id="playBtn" onclick="runDemo()">▶ End the Open House</button></div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="ticker" id="ticker">Press play to run the open house follow-up.</div>
+  <div class="ticker" id="ticker" role="status">Press play to run the open house follow-up.</div>
   <div class="timeline">
     <div class="t-event" id="e1"><div class="t-dot"></div><div class="t-card">
       <div class="t-meta"><div class="t-time">1:00pm · Open house ends</div><div class="t-source">iPad sign-in</div></div>
@@ -215,21 +221,28 @@
   <h2>Every open house should fill your pipeline.</h2>
   <p>iPad sign-in, instant follow-up, 7-day sequence. One setup call.</p>
   <div class="cta-buttons">
-    <a href="mailto:olakunle@ajaniautomation.com?subject=Open+House+Demo" class="btn">Book a Free Call</a>
-    <a href="mailto:olakunle@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
+    <a href="mailto:olakunleajani@ajaniautomation.com?subject=Open%20House%20Demo" class="btn">Book a Free Call</a>
+    <a href="mailto:olakunleajani@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
   </div>
   <span style="color:#333;font-size:13px">Ajani Automation · linkedin.com/in/olakunleajani</span>
 </div>
 
 <script>
+  const workflowSteps = [
+    {id:'e1',delay:500,progress:20,msg:'Open house ended. 24 sign-ins collected.'},
+    {id:'e2',delay:2500,progress:50,msg:'24 personalized emails firing...'},
+    {id:'e3',delay:5000,progress:78,msg:'Maria replied in 44 minutes. Showing booked!'},
+    {id:'e4',delay:7000,progress:100,msg:'4 more replies over 7 days. 1 open house = full pipeline.'},
+  ];
+
   let running=false;
   function runDemo(){
     if(running)return;running=true;
     const btn=document.getElementById('playBtn'),fill=document.getElementById('progressFill'),tick=document.getElementById('ticker');
     btn.disabled=true;btn.textContent='Running...';tick.className='ticker active pulsing';
+    tick.textContent = 'Starting sample simulation...';
     document.querySelectorAll('.t-event').forEach(el=>el.classList.remove('visible'));fill.style.width='0%';
-    [{id:'e1',delay:500,p:20,msg:'Open house ended. 24 sign-ins collected.'},{id:'e2',delay:2500,p:50,msg:'24 personalized emails firing...'},{id:'e3',delay:5000,p:78,msg:'Maria replied in 44 minutes. Showing booked!'},{id:'e4',delay:7000,p:100,msg:'4 more replies over 7 days. 1 open house = full pipeline.'}]
-    .forEach(({id,delay,p,msg})=>setTimeout(()=>{document.getElementById(id).classList.add('visible');fill.style.width=p+'%';tick.textContent=msg;if(p===100){tick.className='ticker';btn.disabled=false;btn.textContent='↺ Replay';running=false;}},delay));
+    workflowSteps.forEach(({id,delay,progress,msg})=>setTimeout(()=>{document.getElementById(id).classList.add('visible');fill.style.width=progress+'%';tick.textContent=msg;if(progress===100){tick.className='ticker';btn.disabled=false;btn.textContent='↺ Replay';running=false;}},delay));
   }
 </script>
 </body>

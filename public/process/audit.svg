@@ -1,0 +1,34 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="180" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Editable artwork" clip-path="url(#clip0_0_4)">
+  <g id="canvas">
+    <path id="Vector" d="M320 0H0V180H320V0Z" fill="#121C16"/>
+    <g id="Group" opacity="0.48">
+    <g id="Vector_2">
+    <path d="M0 36H320ZM0 72H320ZM0 108H320ZM0 144H320ZM40 0V180ZM80 0V180ZM120 0V180ZM160 0V180ZM200 0V180ZM240 0V180ZM280 0V180Z" fill="black"/>
+    <path d="M0 36H320M0 72H320M0 108H320M0 144H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2C4633"/>
+    </g>
+    </g>
+  </g>
+  <g id="audit-rear">
+    <path id="Vector_3" d="M211 33H68C61.9249 33 57 37.9249 57 44V134C57 140.075 61.9249 145 68 145H211C217.075 145 222 140.075 222 134V44C222 37.9249 217.075 33 211 33Z" fill="#21392A" stroke="#54705A"/>
+  </g>
+  <g id="audit-middle">
+    <path id="Vector_4" d="M224 43H81C74.9249 43 70 47.9249 70 54V144C70 150.075 74.9249 155 81 155H224C230.075 155 235 150.075 235 144V54C235 47.9249 230.075 43 224 43Z" fill="#121C16" stroke="#54705A"/>
+  </g>
+  <g id="audit-map">
+    <path id="Vector_5" d="M237 54H94C87.9249 54 83 58.9249 83 65V139C83 145.075 87.9249 150 94 150H237C243.075 150 248 145.075 248 139V65C248 58.9249 243.075 54 237 54Z" fill="#1F3326" stroke="#76927A"/>
+    <path id="Vector_6" d="M108 125H135V104H160V83H206" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke="#54705A"/>
+    <path id="Vector_7" d="M108 91H125V104H160V125H215" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#82FA9A"/>
+    <path id="Vector_8" d="M108 96C110.761 96 113 93.7614 113 91C113 88.2386 110.761 86 108 86C105.239 86 103 88.2386 103 91C103 93.7614 105.239 96 108 96Z" fill="#DEEFDF"/>
+    <path id="Vector_9" d="M215 130C217.761 130 220 127.761 220 125C220 122.239 217.761 120 215 120C212.239 120 210 122.239 210 125C210 127.761 212.239 130 215 130Z" fill="#82FA9A"/>
+    <path id="Vector_10" d="M160 117C167.18 117 173 111.18 173 104C173 96.8203 167.18 91 160 91C152.82 91 147 96.8203 147 104C147 111.18 152.82 117 160 117Z" fill="#233F2F" stroke-width="2.5" stroke="#82FA9A"/>
+    <path id="Vector_11" d="M160 109C162.761 109 165 106.761 165 104C165 101.239 162.761 99 160 99C157.239 99 155 101.239 155 104C155 106.761 157.239 109 160 109Z" fill="#82FA9A"/>
+    <path id="Vector_12" d="M88 69H239" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#54705A"/>
+  </g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="320" height="180" fill="white"/>
+</clipPath>
+</defs>
+</svg>

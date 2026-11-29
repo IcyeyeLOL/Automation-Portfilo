@@ -1,0 +1,239 @@
+/* The step clock selects the evidence. Each object plays once inside that step. */
+@property --score-drawn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+.demo-events .extracted-field {
+  display: inline-block;
+  margin: 2px 2px 2px 0;
+  padding: 3px 7px;
+  border: 1px solid color-mix(in srgb, var(--stage-accent) 35%, #343638);
+  border-radius: 5px;
+  background: var(--stage-tint);
+  color: var(--stage-ink);
+  font-size: .82rem;
+}
+
+.demo-events .score-ring {
+  position: relative;
+  border-color: transparent;
+}
+
+.demo-events [data-source-record] {
+  padding: .8em 1em;
+  border: 1px solid #34383c;
+  border-inline-start: 3px solid var(--stage-accent);
+  border-radius: 6px;
+  background: #191c1e;
+}
+
+.demo-events :is(.workflow-stamp, .previous-lead-state, .new-lead-state) {
+  display: inline-block;
+  padding: .13em .42em;
+  border-radius: 4px;
+  color: #a3eac0;
+  background: #173527;
+  font-size: .89em;
+  font-weight: 650;
+}
+.demo-events .previous-lead-state { color: #a9c9f0; background: #203041; }
+.demo-events .new-lead-state { color: #ffbb8a; background: #422a20; }
+.demo-events :is(.lead-state-arrow, .listing-field) { display: inline-block; }
+
+.demo-events .score-ring::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  --score-drawn: var(--score-arc, 360deg);
+  background: conic-gradient(currentColor var(--score-drawn), #373b3d 0);
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), #000 calc(100% - 2px));
+}
+
+/* Plain SMS bubbles do not have the opened/delivered receipt used in email. */
+.demo-events :is(.bubble.outbound, .t-event .sms-bubble)::after {
+  content: "";
+  display: inline-block;
+  width: .7em;
+  height: .36em;
+  margin-inline-start: .5em;
+  border: solid currentColor;
+  border-width: 0 0 .12em .12em;
+  vertical-align: .16em;
+  transform: rotate(-45deg);
+}
+
+.demo-events .t-event:last-child .t-card {
+  position: relative;
+}
+
+.demo-events .t-event:last-child .t-meta {
+  padding-inline-end: 26px;
+}
+
+/* A completed handoff keeps its mark while visitors inspect the outcome. */
+.demo-events .t-event:last-child .t-card::after {
+  content: "";
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #173e2a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 10 3.3 3.5L15.4 6.6' fill='none' stroke='%238aefae' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 16px no-repeat;
+  box-shadow: inset 0 0 0 1px #76df9a55;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Receive a real message from its source. Replies and team alerts approach
+     from a different edge to preserve their direction in the conversation. */
+  html[data-playback="playing"] [data-current] :is(.bubble.inbound, [data-inbound], [data-envelope="incoming"], .reply-box, .referral-box) {
+    animation: incoming-message .58s cubic-bezier(.16, 1, .3, 1) both;
+    transform-origin: left bottom;
+  }
+  html[data-playback="playing"] [data-current] :is([data-envelope="outgoing"], .bubble.outbound, .sms-bubble) {
+    animation: outgoing-message .45s cubic-bezier(.16, 1, .3, 1) both;
+    transform-origin: right bottom;
+  }
+  html[data-playback="playing"] [data-current] :is(.email-mini, .mini-email):nth-child(2) {
+    --draft-offset: 260ms;
+    animation-delay: var(--draft-offset);
+  }
+  html[data-playback="playing"] [data-current] .bubble.sms,
+  html[data-playback="playing"] .sms-alert[data-current] .sms-text {
+    animation: phone-notification .58s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  /* Text occupies its final width from the first frame. A short-lived caret
+     follows the words across line wraps; the receipt appears after composition. */
+  html[data-playback="playing"] [data-current] .draft-word {
+    position: relative;
+    animation: draft-word-in 1ms linear calc(140ms + var(--draft-offset, 0ms) + var(--word-at)) both;
+  }
+  html[data-playback="playing"] [data-current] .draft-word::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: -.095em;
+    inset-block-end: .04em;
+    width: .08em;
+    height: 1em;
+    background: currentColor;
+    pointer-events: none;
+    animation: draft-caret var(--caret-hold) linear calc(140ms + var(--draft-offset, 0ms) + var(--word-at)) both;
+  }
+  html[data-playback="playing"] [data-current] :is(.open-badge, .ob, .em-badge, .me-badge) {
+    animation: receipt-stamp .36s cubic-bezier(.22, .8, .25, 1.16) calc(1360ms + var(--draft-offset, 0ms)) both;
+    transform-origin: left center;
+  }
+  html[data-playback="playing"] [data-current] :is(.bubble.outbound, .sms-bubble)::after {
+    animation: sent-mark .25s ease-out 1360ms both;
+  }
+  html[data-playback="playing"] [data-current] [data-while-drafting] {
+    position: relative;
+    --receipt-ink: #f3f5f4;
+    animation: reveal-receipt-label 1ms linear var(--receipt-at, 1360ms) both;
+  }
+  html[data-playback="playing"] [data-current] .t-source[data-while-drafting] { --receipt-ink: #d6dddb; }
+  html[data-playback="playing"] [data-current] [data-while-drafting]::before {
+    content: attr(data-while-drafting);
+    content: attr(data-while-drafting) / "";
+    position: absolute;
+    inset: 0;
+    padding: inherit;
+    color: var(--receipt-ink);
+    animation: retire-draft-label 1ms linear var(--receipt-at, 1360ms) both;
+  }
+
+  /* A bounded scan crosses the input itself before extracted fields or a score resolve. */
+  html[data-playback="playing"] :is([data-incoming], [data-current] [data-scan]) {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+  html[data-playback="playing"] :is([data-incoming], [data-current] [data-scan])::after {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 33%;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, rgba(var(--demo-rgb, 111, 224, 144), .13) 78%, transparent 99%);
+    border-inline-end: 1px solid color-mix(in srgb, var(--stage-accent) 58%, transparent);
+    animation: scan-input .86s cubic-bezier(.45, .08, .32, .98) both;
+  }
+  html[data-playback="playing"] .scored-lead[data-current] .score-ring::after {
+    animation: resolve-score .66s cubic-bezier(.25, .65, .32, 1) both;
+  }
+  html[data-playback="playing"] .scored-lead[data-current] .scored-action {
+    animation: record-arrive .34s ease-out .56s both;
+  }
+
+  /* Actual sheet rows, logged values and ratings assemble in reading order. */
+  html[data-playback="playing"] [data-current] :is(.sheet-row, .cma-row, [data-record], .extracted-field, .listing-field) {
+    animation: record-arrive .34s cubic-bezier(.2, .8, .2, 1) var(--row-at, 0ms) both;
+  }
+  html[data-playback="playing"] [data-current] .big-stars {
+    width: max-content;
+    animation: review-stars .7s steps(5, end) .16s both;
+  }
+  html[data-playback="playing"] [data-current] :is(.booked-box, .review-result-text),
+  html[data-playback="playing"] .t-event:last-child[data-current] .t-card > :last-child {
+    animation: record-arrive .45s cubic-bezier(.2, .8, .2, 1) .16s both;
+  }
+  html[data-playback="playing"] .t-event:last-child[data-current] .t-card::after {
+    animation: receipt-stamp .4s cubic-bezier(.22, .8, .25, 1.16) var(--receipt-at, 780ms) both;
+  }
+  html[data-playback="playing"] [data-current] [data-source-record] {
+    animation: incoming-message .5s cubic-bezier(.16, 1, .3, 1) both;
+  }
+  html[data-playback="playing"] [data-current] :is(.workflow-stamp, .new-lead-state) {
+    animation: receipt-stamp .38s cubic-bezier(.22, .8, .25, 1.16) .66s both;
+  }
+  html[data-playback="playing"] [data-current] .lead-state-arrow {
+    animation: incoming-message .35s ease-out .28s both;
+  }
+}
+
+@keyframes incoming-message {
+  from { opacity: 0; transform: translate(-18px, 6px) scale(.975); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes outgoing-message {
+  from { opacity: 0; transform: translate(12px, 5px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes phone-notification {
+  from { opacity: 0; transform: translateY(-14px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes draft-word-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes reveal-receipt-label { from { color: transparent; } to { color: var(--receipt-ink); } }
+@keyframes retire-draft-label { from { opacity: 1; } to { opacity: 0; } }
+@keyframes draft-caret {
+  0%, 100% { opacity: 0; }
+  1%, 99% { opacity: 1; }
+}
+@keyframes scan-input {
+  0% { opacity: 0; transform: translateX(-105%); }
+  12%, 82% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(312%); }
+}
+@keyframes resolve-score { from { --score-drawn: 0deg; } to { --score-drawn: var(--score-arc, 360deg); } }
+@keyframes record-arrive {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes review-stars {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes receipt-stamp {
+  from { opacity: 0; transform: scale(.8); }
+  75% { opacity: 1; transform: scale(1.04); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sent-mark {
+  from { opacity: 0; transform: translateX(-3px) rotate(-45deg) scale(.75); }
+  to { opacity: 1; transform: rotate(-45deg); }
+}

@@ -1,0 +1,130 @@
+/* The numbered transport stays in the same position while tools exchange records. */
+html[data-demo-embed] .demo-section.system-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(10px, 2vw, 20px);
+}
+html[data-demo-embed] .system-workspace .play-wrap {
+  display: grid;
+  grid-template-columns: minmax(80px, 1fr) auto minmax(100px, 1fr);
+  align-items: center;
+  margin: 0;
+  gap: 6px;
+}
+html[data-demo-embed] .system-workspace :is(#playBtn, .demo-run-status) {
+  grid-area: 1 / 1;
+  justify-self: start;
+  min-width: 80px;
+}
+html[data-demo-embed] .system-workspace .step-controls {
+  grid-area: 1 / 3;
+  justify-self: end;
+  flex-wrap: nowrap;
+  gap: 4px;
+}
+html[data-demo-embed] .system-workspace .step-controls span { display: none; }
+html[data-demo-embed] .system-workspace .step-controls button {
+  width: 36px;
+  min-height: 36px;
+  padding: 0;
+  font-size: 16px;
+}
+html[data-demo-embed] .system-workspace .demo-chapters {
+  display: flex;
+  grid-area: 1 / 2;
+  flex-direction: row;
+  gap: 1px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  list-style: none;
+}
+html[data-demo-embed] .system-workspace .demo-chapters li::before,
+html[data-demo-embed] .system-workspace .demo-chapters li::after,
+html[data-demo-embed] .system-workspace .chapter-title { display: none; }
+html[data-demo-embed] .system-workspace .demo-chapters button {
+  display: grid;
+  place-items: center;
+  min-height: 38px;
+  width: 37px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+html[data-demo-embed] .system-workspace .chapter-number {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 27px;
+  height: 27px;
+  border: 1px solid #404549;
+  border-radius: 50%;
+  background: #1c1f22;
+  color: #acb5bb;
+  font: 600 .75rem/1 ui-monospace, Consolas, monospace;
+}
+html[data-demo-embed] .system-workspace [data-past] .chapter-number {
+  border-color: color-mix(in srgb, var(--stage-accent) 50%, #383d41);
+  color: var(--stage-ink);
+}
+html[data-demo-embed] .system-workspace [aria-current="step"] .chapter-number {
+  border-color: var(--stage-accent);
+  background: var(--stage-accent);
+  color: #131513;
+}
+html[data-demo-embed] .system-workspace .demo-chapters button:hover .chapter-number { border-color: var(--stage-ink); }
+html[data-demo-embed] .system-workspace .progress-bar { height: 2px; margin: 0 0 2px; }
+html[data-demo-embed] .system-workspace .ticker {
+  margin: 0;
+  min-height: 1.4em;
+  color: #c2c9cb;
+  font: 500 .79rem/1.45 system-ui, sans-serif;
+}
+.system-original { color: #aeb5bb; font: 500 .75rem/1.5 system-ui, sans-serif; }
+.system-original > summary { width: fit-content; padding: 3px 0; cursor: pointer; }
+.system-original > summary:focus-visible { outline: 2px solid var(--stage-ink); }
+.system-original[open] .demo-events { margin-top: 8px; }
+@media (max-width: 520px) {
+  html[data-demo-embed] .system-workspace .play-wrap { grid-template-columns: 1fr auto; }
+  html[data-demo-embed] .system-workspace .demo-chapters {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    justify-content: center;
+  }
+  html[data-demo-embed] .system-workspace .step-controls { grid-column: 2; grid-row: 1; }
+  html[data-demo-embed] .system-workspace .demo-chapters button { min-height: 32px; width: clamp(29px, 10vw, 38px); }
+}
+
+.system-transfer {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(145px, 42%);
+  padding: 5px 9px;
+  border: 1px solid var(--stage-ink);
+  border-radius: 6px;
+  background: var(--stage-tint);
+  color: var(--stage-ink);
+  box-shadow: 0 3px 9px #0008;
+  white-space: nowrap;
+  font: 650 .7rem/1.3 system-ui, sans-serif;
+  pointer-events: none;
+}
+.system-transfer::before {
+  content: "";
+  flex: none;
+  width: 8px;
+  height: 10px;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  background: linear-gradient(currentColor,currentColor) center 3px / 4px 1px no-repeat;
+}
+.system-transfer[hidden] { display: none; }
+.system-unwritten { visibility: hidden; }

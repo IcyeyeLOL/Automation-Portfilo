@@ -1,0 +1,37 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="320" height="180" viewBox="0 0 320 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Editable artwork" clip-path="url(#clip0_0_4)">
+  <g id="canvas">
+    <path id="Vector" d="M320 0H0V180H320V0Z" fill="#121C16"/>
+    <g id="Group" opacity="0.48">
+    <g id="Vector_2">
+    <path d="M0 36H320ZM0 72H320ZM0 108H320ZM0 144H320ZM40 0V180ZM80 0V180ZM120 0V180ZM160 0V180ZM200 0V180ZM240 0V180ZM280 0V180Z" fill="black"/>
+    <path d="M0 36H320M0 72H320M0 108H320M0 144H320M40 0V180M80 0V180M120 0V180M160 0V180M200 0V180M240 0V180M280 0V180" stroke="#2C4633"/>
+    </g>
+    </g>
+  </g>
+  <g id="launch-rail">
+    <path id="Vector_3" d="M79 90H234" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" stroke="#54705A"/>
+  </g>
+  <g id="launch-build">
+    <path id="Vector_4" d="M104 66H70C65.0294 66 61 70.0294 61 75V105C61 109.971 65.0294 114 70 114H104C108.971 114 113 109.971 113 105V75C113 70.0294 108.971 66 104 66Z" fill="#21392A" stroke="#54705A"/>
+    <path id="Vector_7" d="M87 105L99 97V87L87 79L75 87V97L87 105ZM75 87L87 94M99 87L87 94M87 105V94" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" stroke="#DEEFDF"/>
+  </g>
+  <g id="launch-test">
+    <path id="Vector_5" d="M177 66H143C138.029 66 134 70.0294 134 75V105C134 109.971 138.029 114 143 114H177C181.971 114 186 109.971 186 105V75C186 70.0294 181.971 66 177 66Z" fill="#21392A" stroke="#54705A"/>
+    <path id="Vector_8" d="M147 90H153L157 83L162 97L167 90H173" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" stroke="#DEEFDF"/>
+  </g>
+  <g id="launch-ready">
+    <path id="Vector_6" d="M250 66H216C211.029 66 207 70.0294 207 75V105C207 109.971 211.029 114 216 114H250C254.971 114 259 109.971 259 105V75C259 70.0294 254.971 66 250 66Z" fill="#2A5135" stroke-width="1.8" stroke="#82FA9A"/>
+    <path id="Vector_9" d="M224 89L231 96L244 81" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke="#82FA9A"/>
+  </g>
+  <g id="launch-signal">
+    <path id="Vector_10" d="M124 93C125.657 93 127 91.6569 127 90C127 88.3431 125.657 87 124 87C122.343 87 121 88.3431 121 90C121 91.6569 122.343 93 124 93Z" fill="#82FA9A"/>
+    <path id="Vector_11" d="M197 93C198.657 93 200 91.6569 200 90C200 88.3431 198.657 87 197 87C195.343 87 194 88.3431 194 90C194 91.6569 195.343 93 197 93Z" fill="#82FA9A"/>
+  </g>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="320" height="180" fill="white"/>
+</clipPath>
+</defs>
+</svg>

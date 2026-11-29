@@ -1,0 +1,129 @@
+.section {
+  padding: 64px 5%;
+}
+
+.heading {
+  margin-bottom: 48px;
+}
+
+.eyebrow {
+  display: inline-flex;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.card {
+  border-radius: 16px;
+}
+
+.thumbnail {
+  height: 190px;
+  font-size: 3rem;
+}
+
+.number {
+  display: flex;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 18px 20px 20px;
+}
+
+.title {
+  margin: 0 0 8px;
+  font-size: 0.975rem;
+}
+
+.description {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  line-height: 1.65;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-bottom: 16px;
+}
+
+.play {
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 0.8rem;
+}
+
+@media (min-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width < 640px) {
+  .section {
+    padding-block: 42px;
+    scroll-margin-top: 42px;
+  }
+
+  .heading {
+    margin-bottom: 24px;
+  }
+
+  .grid {
+    gap: 10px;
+  }
+
+  .card {
+    height: 100%;
+    border-radius: 12px;
+  }
+
+  .thumbnail {
+    height: clamp(58px, 16vw, 86px);
+    font-size: 1.85rem;
+  }
+
+  .eyebrow,
+  .number,
+  .badge,
+  .tags {
+    display: none;
+  }
+
+  .content {
+    padding: 10px;
+  }
+
+  .title {
+    margin-bottom: 6px;
+    font-size: 0.875rem;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .description {
+    margin-bottom: 10px;
+    color: #a7a7a7;
+    font-size: 0.75rem;
+    line-height: 1.4;
+  }
+
+  .play {
+    gap: 4px;
+    padding: 6px 8px;
+    border-radius: 7px;
+    font-size: 0.75rem;
+  }
+
+  .play span {
+    color: var(--text-primary);
+  }
+}

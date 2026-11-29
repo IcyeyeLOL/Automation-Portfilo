@@ -104,8 +104,12 @@
   .btn-ghost:hover { border-color: #444; color: #ccc; }
 
   .play-wrap { text-align: center; margin-bottom: 40px; }
-  #playBtn { background: #16a34a; color: #fff; border: none; border-radius: 50px; padding: 14px 36px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.1s, box-shadow 0.2s; touch-action: manipulation; font-family: inherit; }
-  #playBtn:hover { background: #15803d; transform: scale(1.02); box-shadow: 0 0 24px rgba(74,222,128,0.25); }
+  .nav-bar a.nav-back{color:#aaa}
+  .hero-run{display:inline-block;text-decoration:none}
+  .hero-run:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  #workflow-demo{scroll-margin-top:48px}
+  #playBtn,.hero-run { background: #16a34a; color: #fff; border: none; border-radius: 50px; padding: 14px 36px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.1s, box-shadow 0.2s; touch-action: manipulation; font-family: inherit; }
+  #playBtn:hover,.hero-run:hover { background: #15803d; transform: scale(1.02); box-shadow: 0 0 24px rgba(74,222,128,0.25); }
   #playBtn:disabled { background: #333; color: #666; cursor: default; transform: none; box-shadow: none; }
   .progress-bar { height: 3px; background: #1a1a1a; border-radius: 3px; margin-bottom: 32px; overflow: hidden; }
   .progress-fill { height: 100%; background: #22c55e; width: 0%; transition: width 0.3s ease; }
@@ -123,27 +127,29 @@
     .cta-buttons .btn, .cta-buttons .btn-ghost { text-align: center; margin-left: 0; }
   }
 </style>
+<script src="/demo-embed.js"></script>
 </head>
 <body>
 
 <nav class="nav-bar">
-  <a href="/" class="nav-back">← Portfolio</a>
+  <a href="/#projects" class="nav-back">← Back to demos</a>
   <div class="nav-divider"></div>
-  <a href="/demo" class="demo-link">1: 60s Reply</a>
-  <a href="/demo2" class="demo-link">2: Follow-Up</a>
-  <a href="/demo3" class="demo-link">3: Reviews</a>
-  <a href="/demo4" class="demo-link active">4: Qualifier</a>
-  <a href="/demo5" class="demo-link">5: Listing Blast</a>
-  <a href="/demo6" class="demo-link">6: No-Shows</a>
-  <a href="/demo7" class="demo-link">7: Dead Leads</a>
-  <a href="/demo8" class="demo-link">8: Open House</a>
-  <a href="/demo9" class="demo-link">9: Seller Leads</a>
+  <a href="/demo/index.html" class="demo-link">1: 60s Reply</a>
+  <a href="/demo2/index.html" class="demo-link">2: Follow-Up</a>
+  <a href="/demo3/index.html" class="demo-link">3: Reviews</a>
+  <a href="/demo4/index.html" class="demo-link active">4: Qualifier</a>
+  <a href="/demo5/index.html" class="demo-link">5: Listing Blast</a>
+  <a href="/demo6/index.html" class="demo-link">6: No-Shows</a>
+  <a href="/demo7/index.html" class="demo-link">7: Dead Leads</a>
+  <a href="/demo8/index.html" class="demo-link">8: Open House</a>
+  <a href="/demo9/index.html" class="demo-link">9: Seller Leads</a>
 </nav>
 
 <div class="hero">
-  <div class="tag">Live Demo</div>
+  <div class="tag">Sample simulation</div>
   <h1>Stop calling people<br>who were <span>never going to buy</span></h1>
   <p>Every inquiry looks the same in your inbox. Here's how 50 raw leads get scored, ranked, and sorted — so you only call the ones worth calling.</p>
+  <a class="hero-run" href="#workflow-demo" onclick="runDemo()">Run demo</a>
 </div>
 
 <div class="split">
@@ -210,7 +216,7 @@
   </div>
 </div>
 
-<div class="demo-section">
+<div class="demo-section" id="workflow-demo" tabindex="-1">
   <div class="section-label">Watch 6 leads get scored in real time</div>
   <h2>6 inquiries just came in. Watch them get sorted.</h2>
   <p>Every lead is evaluated on 5 signals: specificity, urgency, budget clarity, source quality, and message length. HOT leads get your phone buzzing immediately.</p>
@@ -219,7 +225,7 @@
     <button id="playBtn" onclick="runDemo()">▶ Run Qualifier</button>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="ticker" id="ticker">Press play to qualify 6 leads.</div>
+  <div class="ticker" id="ticker" role="status">Press play to qualify 6 leads.</div>
 
   <div class="qualifier-grid">
     <div class="raw-leads-panel">
@@ -333,13 +339,23 @@
   <h2>Only call leads worth calling.</h2>
   <p>We build the qualifier for your specific business. One setup call.</p>
   <div class="cta-buttons">
-    <a href="mailto:olakunle@ajaniautomation.com?subject=Lead%20Qualifier%20Demo" class="btn">Book a Free Call</a>
-    <a href="mailto:olakunle@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
+    <a href="mailto:olakunleajani@ajaniautomation.com?subject=Lead%20Qualifier%20Demo" class="btn">Book a Free Call</a>
+    <a href="mailto:olakunleajani@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
   </div>
   <span style="color:#333;font-size:13px;">Ajani Automation · linkedin.com/in/olakunleajani</span>
 </div>
 
 <script>
+  const workflowSteps = [
+    {raw:'r5', id:'s1', delay:800,  progress:15, msg:'Maria T. — relocating in 6 weeks. Scoring...'},
+    {raw:'r1', id:'s2', delay:2000, progress:32, msg:'Sarah R. — specific address, budget, timeline. HOT.'},
+    {raw:'r2', id:'s3', delay:3200, progress:48, msg:'James M. — commercial, end-of-month deadline. HOT.'},
+    {raw:'r4', id:'s4', delay:4400, progress:63, msg:'David K. — interested, no timeline. WARM.'},
+    {raw:'r6', id:'s5', delay:5400, progress:78, msg:'P. Williams — no urgency. COLD. Added to drip.'},
+    {raw:'r3', id:'s6', delay:6200, progress:90, msg:'Anonymous — single word message. COLD.'},
+    {id:'smsAlert', delay:7800, progress:100, msg:'6 leads qualified. 3 HOT replied automatically. You\'re only calling 3 people.'},
+  ];
+
   let running = false;
   function runDemo() {
     if (running) return;
@@ -349,38 +365,33 @@
     const tick = document.getElementById('ticker');
     btn.disabled = true; btn.textContent = 'Qualifying...';
     tick.className = 'ticker active pulsing';
+    tick.textContent = 'Starting sample simulation...';
+    document.querySelectorAll('.raw-lead').forEach(el => el.classList.remove('processing'));
     document.querySelectorAll('.scored-lead').forEach(el => el.classList.remove('visible'));
     document.getElementById('smsAlert').classList.remove('visible');
     fill.style.width = '0%';
 
-    const scoreOrder = [
-      {raw:'r5', score:'s1', delay:800,  progress:15, msg:'Maria T. — relocating in 6 weeks. Scoring...'},
-      {raw:'r1', score:'s2', delay:2000, progress:32, msg:'Sarah R. — specific address, budget, timeline. HOT.'},
-      {raw:'r2', score:'s3', delay:3200, progress:48, msg:'James M. — commercial, end-of-month deadline. HOT.'},
-      {raw:'r4', score:'s4', delay:4400, progress:63, msg:'David K. — interested, no timeline. WARM.'},
-      {raw:'r6', score:'s5', delay:5400, progress:78, msg:'P. Williams — no urgency. COLD. Added to drip.'},
-      {raw:'r3', score:'s6', delay:6200, progress:90, msg:'Anonymous — single word message. COLD.'},
-    ];
 
-    scoreOrder.forEach(({ raw, score, delay, progress, msg }) => {
+    workflowSteps.filter(step => step.raw).forEach(({ raw, id, delay, progress, msg }) => {
       setTimeout(() => {
         document.getElementById(raw).classList.add('processing');
         fill.style.width = progress + '%';
         tick.textContent = msg;
         setTimeout(() => {
-          document.getElementById(score).classList.add('visible');
+          document.getElementById(id).classList.add('visible');
         }, 300);
       }, delay);
     });
 
+    const finish = workflowSteps[workflowSteps.length - 1];
     setTimeout(() => {
-      document.getElementById('smsAlert').classList.add('visible');
+      document.getElementById(finish.id).classList.add('visible');
       fill.style.width = '100%';
       tick.className = 'ticker';
-      tick.textContent = '6 leads qualified. 3 HOT replied automatically. You\'re only calling 3 people.';
+      tick.textContent = finish.msg;
       btn.disabled = false; btn.textContent = '↺ Replay';
       running = false;
-    }, 7800);
+    }, finish.delay);
   }
 </script>
 </body>

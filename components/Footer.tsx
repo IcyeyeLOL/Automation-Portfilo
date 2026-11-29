@@ -46,7 +46,7 @@ export default function Footer() {
       <div style={{ display: "flex", gap: 16, alignItems: "center" }}>
         {[
           { icon: <GithubIcon />, href: "https://github.com", label: "GitHub" },
-          { icon: <LinkedinIcon />, href: "https://linkedin.com", label: "LinkedIn" },
+          { icon: <LinkedinIcon />, href: "https://www.linkedin.com/in/olakunleajani/", label: "LinkedIn" },
         ].map(({ icon, href, label }) => (
           <a
             key={label}

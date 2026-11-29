@@ -1,274 +1,243 @@
 "use client";
 
-import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { clientProofs, type ClientProof } from "./clientProofs";
+import styles from "./Testimonials.module.css";
 
-export default function Testimonials() {
-  const [triggered, setTriggered] = useState(false);
-  const [isHovered, setIsHovered] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
+const count = clientProofs.length;
+const dwellMs = 2000;
+const slideMs = 620;
+
+function wrap(index: number) {
+  return (index % count + count) % count;
+}
+
+// Signed positions on the ring keep the preceding card on the left, including at the seam.
+function offsetOf(index: number, center: number) {
+  const middle = Math.floor(count / 2);
+  return wrap(index - center + middle) - middle;
+}
+
+function ProofMedia({ proof, playing, onPlay }: { proof: ClientProof; playing: boolean; onPlay: () => void }) {
+  const { media, name } = proof;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const embedRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setTriggered(true); observer.disconnect(); } },
-      { threshold: 0.06 }
+    if (playing) (videoRef.current || embedRef.current)?.focus({ preventScroll: true });
+  }, [playing]);
+
+  if (media.kind === "project") {
+    return (
+      <div className={styles.projectMedia} data-person={proof.id}>
+        <Image className={styles.projectImage} src={media.src} alt={media.alt} fill sizes="(max-width: 600px) 78vw, 490px" draggable={false} />
+        {media.steps && (
+          <div className={styles.projectTitle}>
+            <strong>{media.title}</strong>
+            <ol>{media.steps.map(step => <li key={step}>{step}</li>)}</ol>
+          </div>
+        )}
+      </div>
     );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
+  }
+
+  if (playing && media.kind === "youtube") {
+    return <iframe ref={embedRef} title={name + " client testimonial"} src={media.src} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerPolicy="strict-origin-when-cross-origin" allowFullScreen />;
+  }
+
+  if (playing && media.kind === "recording") {
+    return (
+      <video ref={videoRef} aria-label={name + " client testimonial"} autoPlay controls playsInline poster={media.poster} tabIndex={0}>
+        <source src={media.src} type="video/mp4" />
+        <track kind="captions" srcLang="en" label="English" src={media.captions} />
+        <a href={media.src}>Watch {name}&apos;s video</a>
+      </video>
+    );
+  }
 
   return (
-    <section
-      ref={sectionRef}
-      id="testimonials"
-      style={{
-        padding: "80px 5%",
-        maxWidth: 1440,
-        margin: "0 auto",
-      }}
-    >
-      {/* Section header */}
+    <button type="button" className={styles.poster} aria-label={`Play ${name}'s testimonial`} onClick={onPlay}>
+      <span className={styles.posterBackdrop} aria-hidden="true" style={{ backgroundImage: `url(${media.poster})` }} />
+      <span className={styles.portrait} aria-hidden="true" style={{ backgroundImage: `url(${media.poster})` }} />
+      <span className={styles.playIcon} aria-hidden="true" />
+    </button>
+  );
+}
+
+export default function Testimonials() {
+  const [position, setPosition] = useState({ previous: 0, current: 0 });
+  const [rotating, setRotating] = useState(true);
+  const [hovered, setHovered] = useState(false);
+  const [playing, setPlaying] = useState(false);
+  const [inView, setInView] = useState(false);
+  const [visiblePage, setVisiblePage] = useState(false);
+  const stage = useRef<HTMLOListElement>(null);
+  const selectors = useRef<(HTMLButtonElement | null)[]>([]);
+  const press = useRef<{ x: number; y: number; id: number } | null>(null);
+  const suppressClick = useRef(false);
+  const { previous, current } = position;
+
+  useEffect(() => {
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const respectMotion = () => { if (motion.matches) setRotating(false); };
+    const updateVisibility = () => setVisiblePage(!document.hidden);
+    respectMotion();
+    updateVisibility();
+    motion.addEventListener("change", respectMotion);
+    document.addEventListener("visibilitychange", updateVisibility);
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting && entry.intersectionRatio >= .25), { threshold: [0, .25] });
+    if (stage.current) observer.observe(stage.current);
+    return () => {
+      observer.disconnect();
+      motion.removeEventListener("change", respectMotion);
+      document.removeEventListener("visibilitychange", updateVisibility);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!rotating || hovered || !inView || !visiblePage) return;
+    const delay = dwellMs + (previous === current ? 0 : slideMs);
+    const timer = window.setTimeout(() => {
+      setPosition(last => ({ previous: last.current, current: wrap(last.current + 1) }));
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [rotating, hovered, inView, visiblePage, previous, current]);
+
+  function select(index: number) {
+    setRotating(false);
+    const next = wrap(index);
+    if (current !== next) {
+      setPlaying(false);
+      setPosition({ previous: current, current: next });
+    }
+  }
+
+  function handleKeys(event: KeyboardEvent<HTMLDivElement>) {
+    if (event.altKey || event.ctrlKey || event.metaKey || (event.target as Element).closest("video, iframe")) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    const next = wrap(current + (event.key === "ArrowLeft" ? -1 : 1));
+    select(next);
+    selectors.current[next]?.focus({ preventScroll: true });
+  }
+
+  function startSwipe(event: PointerEvent<HTMLOListElement>) {
+    if (!event.isPrimary || event.button !== 0 || (event.target as Element).closest("video, iframe")) return;
+    suppressClick.current = false;
+    press.current = { x: event.clientX, y: event.clientY, id: event.pointerId };
+  }
+
+  function finishSwipe(event: PointerEvent<HTMLOListElement>) {
+    const start = press.current;
+    press.current = null;
+    if (!start || start.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    if (Math.abs(dx) > 35 && Math.abs(dx) > Math.abs(dy) * 1.3) {
+      suppressClick.current = true;
+      select(current + (dx < 0 ? 1 : -1));
+    }
+  }
+
+  return (
+    <section id="testimonials" className={styles.section} aria-labelledby="testimonial-heading">
+      <header className={styles.header}>
+        <span className={styles.eyebrow}>◎ Social Proof</span>
+        <h2 id="testimonial-heading">Real results, real clients</h2>
+        <p>Hear from three clients and explore two projects we built.</p>
+      </header>
+
       <div
-        style={{
-          marginBottom: 56,
-          opacity: triggered ? 1 : 0,
-          transform: triggered ? "translateY(0)" : "translateY(30px)",
-          transition: "opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)",
+        className={styles.carousel}
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Client stories"
+        data-carousel-state={rotating && !hovered ? "rotating" : "paused"}
+        onKeyDown={handleKeys}
+        onPointerEnter={event => { if (event.pointerType === "mouse") setHovered(true); }}
+        onPointerLeave={event => { if (event.pointerType === "mouse") setHovered(false); }}
+        onFocusCapture={event => {
+          if (!event.currentTarget.contains(event.relatedTarget) && event.target.matches(":focus-visible")) setRotating(false);
         }}
       >
-        <div
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 8,
-            padding: "4px 14px",
-            borderRadius: 9999,
-            border: "1px solid rgba(57, 255, 110, 0.25)",
-            background: "rgba(57, 255, 110, 0.07)",
-            fontSize: "0.75rem",
-            color: "var(--accent)",
-            fontWeight: 600,
-            letterSpacing: "0.05em",
-            textTransform: "uppercase",
-            marginBottom: 16,
+        <ol
+          id="client-stories"
+          ref={stage}
+          className={styles.stage}
+          aria-label="Five client stories"
+          onPointerDown={startSwipe}
+          onPointerUp={finishSwipe}
+          onPointerCancel={() => { press.current = null; }}
+          onClickCapture={event => {
+            if (suppressClick.current && event.detail > 0) {
+              suppressClick.current = false;
+              event.preventDefault();
+              event.stopPropagation();
+            } else {
+              setRotating(false);
+            }
           }}
         >
-          ◎ Social Proof
+          {clientProofs.map((proof, index) => {
+            const offset = offsetOf(index, current);
+            const from = offsetOf(index, previous);
+            const front = offset === 0;
+            const wrapDirection = Math.abs(from - offset) > count / 2 ? (from < offset ? "forward" : "backward") : undefined;
+            return (
+              <li key={proof.id} className={styles.slot} data-offset={offset} data-from={from} data-wrap={wrapDirection}>
+                <article className={styles.card} inert={!front} aria-labelledby={`proof-${proof.id}`}>
+                  <div className={styles.media}>
+                    <ProofMedia proof={proof} playing={front && playing} onPlay={() => {
+                      setRotating(false);
+                      setPlaying(true);
+                    }} />
+                    {!(front && playing) && <span className={styles.badge}>{proof.label}</span>}
+                  </div>
+                  <div className={styles.body}>
+                    <div className={styles.identity}>
+                      <span className={styles.initial} aria-hidden="true">{proof.name[0]}</span>
+                      <div>
+                        <h3 id={`proof-${proof.id}`}>{proof.name}</h3>
+                        <p>{proof.role}</p>
+                      </div>
+                      {proof.media.kind === "recording" && <span className={styles.duration}>{proof.media.duration}</span>}
+                    </div>
+                    {proof.quote ? <blockquote className={styles.quote}>{proof.quote}</blockquote> : <p className={styles.summary}>{proof.summary}</p>}
+                    <dl className={styles.context}>
+                      {proof.details.map(detail => <div key={detail.label}><dt>{detail.label}</dt><dd>{detail.value}</dd></div>)}
+                    </dl>
+                    {proof.link && <a className={styles.projectLink} href={proof.link.href} target="_blank" rel="noreferrer">{proof.link.label} ↗</a>}
+                  </div>
+                </article>
+                {!front && (
+                  <button type="button" className={styles.selectCard} tabIndex={-1} aria-label={`Center ${proof.name}'s story`} onClick={() => select(index)} />
+                )}
+              </li>
+            );
+          })}
+        </ol>
+
+        <div className={styles.controls}>
+          <button type="button" className={styles.arrow} aria-label="Previous client story" aria-controls="client-stories" onClick={() => select(current - 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m14 6-6 6 6 6" />
+            </svg>
+          </button>
+          <div className={styles.dots} role="group" aria-label="Choose a client">
+            {clientProofs.map((proof, index) => (
+              <button key={proof.id} ref={button => { selectors.current[index] = button; }} type="button" aria-current={current === index || undefined} aria-controls="client-stories" onClick={() => select(index)}>
+                <span>{proof.name}</span>
+              </button>
+            ))}
+          </div>
+          <button type="button" className={styles.arrow} aria-label="Next client story" aria-controls="client-stories" onClick={() => select(current + 1)}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m10 6 6 6-6 6" />
+            </svg>
+          </button>
         </div>
-        <h2
-          style={{
-            fontSize: "clamp(1.5rem, 3vw, 2.2rem)",
-            fontWeight: 800,
-            margin: 0,
-            letterSpacing: "-0.03em",
-          }}
-        >
-          Real results, real clients
-        </h2>
-        <p
-          style={{
-            marginTop: 10,
-            color: "var(--text-muted)",
-            fontSize: "0.9rem",
-            lineHeight: 1.7,
-            maxWidth: 500,
-          }}
-        >
-          Don&apos;t take my word for it - hear directly from clients who&apos;ve automated their business.
-        </p>
-      </div>
-
-      {/* Video testimonial card */}
-      <div
-        style={{
-          opacity: triggered ? 1 : 0,
-          transform: triggered ? "translateY(0)" : "translateY(40px)",
-          transition: "opacity 0.75s cubic-bezier(0.16,1,0.3,1) 150ms, transform 0.75s cubic-bezier(0.16,1,0.3,1) 150ms",
-          display: "flex",
-          justifyContent: "center",
-        }}
-      >
-        <div
-          style={{
-            width: "100%",
-            maxWidth: 820,
-            borderRadius: 20,
-            overflow: "hidden",
-            background: "var(--bg-card)",
-            border: `1px solid ${isHovered ? "rgba(57,255,110,0.35)" : "var(--border)"}`,
-            boxShadow: isHovered
-              ? "0 0 50px rgba(57,255,110,0.12), 0 20px 60px rgba(0,0,0,0.5)"
-              : "0 8px 40px rgba(0,0,0,0.4)",
-            transition: "border-color 0.35s, box-shadow 0.35s",
-          }}
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-        >
-          {/* iframe wrapper */}
-          <div
-            style={{
-              position: "relative",
-              width: "100%",
-              aspectRatio: "16 / 9",
-              background: "#000",
-            }}
-          >
-            <iframe
-              src="https://www.youtube.com/embed/upEkMB8pYRA?si=TuuP_DnfOVRHx1cz&rel=0&modestbranding=1"
-              title="Karol - Client Testimonial"
-              style={{
-                width: "100%",
-                height: "100%",
-                border: "none",
-                display: "block",
-              }}
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              referrerPolicy="strict-origin-when-cross-origin"
-              allowFullScreen
-            />
-
-            {/* Testimonial badge */}
-            <div
-              style={{
-                position: "absolute",
-                top: 14,
-                left: 14,
-                padding: "4px 12px",
-                borderRadius: 9999,
-                fontSize: "0.65rem",
-                fontWeight: 700,
-                letterSpacing: "0.06em",
-                textTransform: "uppercase",
-                background: "rgba(0,0,0,0.55)",
-                border: "1px solid rgba(57,255,110,0.3)",
-                color: "var(--accent)",
-                backdropFilter: "blur(6px)",
-                pointerEvents: "none",
-              }}
-            >
-              ● Testimonial
-            </div>
-          </div>
-
-          {/* Client info bar */}
-          <div
-            style={{
-              padding: "14px 20px 16px",
-              background: "var(--bg-card)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              borderTop: "1px solid var(--border)",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              {/* Avatar placeholder */}
-              <div
-                style={{
-                  width: 34,
-                  height: 34,
-                  borderRadius: "50%",
-                  background: "rgba(57,255,110,0.1)",
-                  border: "1px solid rgba(57,255,110,0.25)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  fontSize: "0.85rem",
-                  fontWeight: 700,
-                  color: "var(--accent)",
-                  flexShrink: 0,
-                }}
-              >
-                K
-              </div>
-              <div>
-                <div
-                  style={{
-                    fontSize: "0.8rem",
-                    fontWeight: 700,
-                    color: "var(--text-primary)",
-                    letterSpacing: "-0.01em",
-                  }}
-                >
-                  Karol - Granker&apos;s Team
-                </div>
-                <div style={{ fontSize: "0.7rem", color: "var(--text-muted)", marginTop: 1 }}>
-                  Community &amp; Content Automation Client
-                </div>
-              </div>
-            </div>
-
-            <div style={{ color: "#f59e0b", fontSize: "0.8rem", letterSpacing: 2 }}>★★★★★</div>
-          </div>
-        </div>
-      </div>
-
-      {/* Quote strip below video */}
-      <div
-        style={{
-          marginTop: 48,
-          display: "flex",
-          justifyContent: "center",
-          opacity: triggered ? 1 : 0,
-          transform: triggered ? "translateY(0)" : "translateY(30px)",
-          transition: "opacity 0.75s cubic-bezier(0.16,1,0.3,1) 350ms, transform 0.75s cubic-bezier(0.16,1,0.3,1) 350ms",
-        }}
-      >
-        <div style={{ maxWidth: 680, textAlign: "center" }}>
-          <div
-            style={{
-              fontSize: "clamp(1.1rem, 2.5vw, 1.35rem)",
-              fontWeight: 600,
-              lineHeight: 1.65,
-              color: "var(--text-primary)",
-              letterSpacing: "-0.02em",
-              fontStyle: "italic",
-            }}
-          >
-            <span
-              style={{
-                fontSize: "3rem",
-                lineHeight: 0,
-                verticalAlign: "-0.5rem",
-                color: "var(--accent)",
-                marginRight: 4,
-                fontStyle: "normal",
-              }}
-            >
-              &ldquo;
-            </span>
-            He can automate everything - posts, emails, your entire workflow. He&apos;s the most transparent person I&apos;ve worked with in AI automation. He walks you through every step, keeps you in the loop, and delivers. You won&apos;t regret it.
-            <span
-              style={{
-                fontSize: "3rem",
-                lineHeight: 0,
-                verticalAlign: "-0.5rem",
-                color: "var(--accent)",
-                marginLeft: 4,
-                fontStyle: "normal",
-              }}
-            >
-              &rdquo;
-            </span>
-          </div>
-
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 8,
-              margin: "20px 0",
-            }}
-          >
-            <div style={{ flex: 1, height: 1, background: "var(--border)" }} />
-            <div style={{ color: "#f59e0b", fontSize: "0.85rem", letterSpacing: 2 }}>★★★★★</div>
-            <div style={{ flex: 1, height: 1, background: "var(--border)" }} />
-          </div>
-
-          <div style={{ fontSize: "0.82rem", color: "var(--text-muted)", fontWeight: 500 }}>
-            Karol - Granker&apos;s Team Creator &nbsp;&middot;&nbsp; Community &amp; Content Automation
-          </div>
-        </div>
+        <span className={styles.srOnly} aria-live="polite" aria-atomic="true">{rotating ? "" : `${current + 1} of ${count}, ${clientProofs[current].name}`}</span>
       </div>
     </section>
   );

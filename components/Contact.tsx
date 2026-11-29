@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useWindowWidth } from "../hooks/useWindowWidth";
+import { callRequestSubject, contactEmail } from "@/lib/contact";
 
 const EmailIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -18,7 +19,7 @@ const LinkedinIcon = () => (
 const ease = "cubic-bezier(0.16,1,0.3,1)";
 const ACCENT = "#39ff6e";
 
-type FormStatus = "idle" | "loading" | "success" | "error";
+type FormStatus = "idle" | "loading" | "success" | "error" | "draft";
 
 const inputBase: React.CSSProperties = {
   width: "100%",
@@ -41,9 +42,14 @@ export default function Contact() {
   const [status, setStatus] = useState<FormStatus>("idle");
   const [errorMsg, setErrorMsg] = useState("");
   const [focused, setFocused] = useState<string | null>(null);
+  const draftLink = useRef<HTMLAnchorElement>(null);
 
   const width = useWindowWidth();
   const isMobile = width > 0 && width < 768;
+
+  useEffect(() => {
+    if (status === "draft") draftLink.current?.focus({ preventScroll: true });
+  }, [status]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -73,6 +79,10 @@ export default function Contact() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (status === "loading") return;
+    if (status === "draft") {
+      draftLink.current?.click();
+      return;
+    }
     setStatus("loading");
     setErrorMsg("");
 
@@ -83,14 +93,24 @@ export default function Contact() {
         body: JSON.stringify(formData),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || "Something went wrong.");
+      if (res.status >= 500 || (res.ok && data.ok !== true)) {
+        setStatus("draft");
+        return;
+      }
+      if (!res.ok) {
+        setErrorMsg(data.error || "Please check your details and try again.");
+        setStatus("error");
+        return;
+      }
       setStatus("success");
       setFormData({ name: "", email: "", message: "" });
-    } catch (err: unknown) {
-      setStatus("error");
-      setErrorMsg(err instanceof Error ? err.message : "Failed to send. Try again.");
+    } catch {
+      setStatus("draft");
     }
   };
+
+  const draftBody = `Name: ${formData.name}\r\nReply to: ${formData.email}\r\n\r\n${formData.message}`;
+  const draftHref = `mailto:${contactEmail}?subject=${encodeURIComponent(callRequestSubject)}&body=${encodeURIComponent(draftBody)}`;
 
   return (
     <section
@@ -116,18 +136,17 @@ export default function Contact() {
             fontSize: "clamp(1.6rem, 3vw, 2.4rem)", fontWeight: 800,
             margin: "0 0 16px", letterSpacing: "-0.035em", lineHeight: 1.15,
           }}>
-            Ready to automate<br />
+            Let&apos;s find your<br />
             <span style={{ color: ACCENT, textShadow: "0 0 24px rgba(57,255,110,0.3)" }}>
-              your business?
+              first workflow.
             </span>
           </h2>
           <p style={{ color: "var(--text-muted)", fontSize: "0.95rem", lineHeight: 1.75, maxWidth: 360 }}>
-            Whether you want to eliminate repetitive work, scale your outreach,
-            or build a custom AI workflow — let&apos;s talk. I move fast and
-            build things that actually work.
+            In a free 10-minute intro call, we&apos;ll pick one workflow to
+            improve and talk through how it could work with the tools you use.
           </p>
           <div style={{ marginTop: 28, display: "flex", flexDirection: "column", gap: 10 }}>
-            {["⚡ Systems delivered in 48–72 hours", "🔒 No lock-in — you own everything", "🤝 Free 30-min strategy call"].map((pt) => (
+            {["• Where the task starts", "• What your team does manually today", "• What you want to happen automatically"].map((pt) => (
               <div key={pt} style={{ fontSize: "0.85rem", color: "var(--text-muted)", display: "flex", alignItems: "center", gap: 8 }}>
                 {pt}
               </div>
@@ -146,7 +165,7 @@ export default function Contact() {
 
           {/* Quick-contact links */}
           <div style={{ display: "flex", gap: 10 }}>
-            <a href="mailto:olakunle@ajaniautomation.com"
+            <a href={`mailto:${contactEmail}`}
               style={{
                 flex: 1, display: "flex", alignItems: "center", gap: 8,
                 padding: "9px 12px", borderRadius: 10,
@@ -202,9 +221,9 @@ export default function Contact() {
             <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", gap: 12 }}>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                <label style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600, letterSpacing: "0.06em" }}>NAME</label>
+                <label htmlFor="contact-name" style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600, letterSpacing: "0.06em" }}>NAME</label>
                 <input
-                  type="text" name="name" placeholder="Your name" required
+                  id="contact-name" type="text" name="name" autoComplete="name" placeholder="Your name" required
                   value={formData.name} onChange={handleChange}
                   onFocus={() => setFocused("name")} onBlur={() => setFocused(null)}
                   style={inputStyle("name")}
@@ -212,9 +231,9 @@ export default function Contact() {
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                <label style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600, letterSpacing: "0.06em" }}>EMAIL</label>
+                <label htmlFor="contact-email" style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600, letterSpacing: "0.06em" }}>EMAIL</label>
                 <input
-                  type="email" name="email" placeholder="your@email.com" required
+                  id="contact-email" type="email" name="email" autoComplete="email" placeholder="your@email.com" required
                   value={formData.email} onChange={handleChange}
                   onFocus={() => setFocused("email")} onBlur={() => setFocused(null)}
                   style={inputStyle("email")}
@@ -222,9 +241,9 @@ export default function Contact() {
               </div>
 
               <div style={{ display: "flex", flexDirection: "column", gap: 5 }}>
-                <label style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600, letterSpacing: "0.06em" }}>MESSAGE</label>
+                <label htmlFor="contact-message" style={{ fontSize: "0.7rem", color: "var(--text-muted)", fontWeight: 600, letterSpacing: "0.06em" }}>MESSAGE</label>
                 <textarea
-                  name="message" placeholder="Tell me about your project..." required rows={4}
+                  id="contact-message" name="message" placeholder="What would you like to automate?" required rows={4}
                   value={formData.message} onChange={handleChange}
                   onFocus={() => setFocused("message")} onBlur={() => setFocused(null)}
                   style={{ ...inputStyle("message"), resize: "vertical", minHeight: 100 }}
@@ -239,7 +258,23 @@ export default function Contact() {
                 }}>{errorMsg}</p>
               )}
 
-              <button
+              {status === "draft" ? (
+                <>
+                  <p role="status" style={{ color: "var(--text-muted)", fontSize: "0.82rem", lineHeight: 1.5 }}>
+                    Send your request to {contactEmail} from your email app. Your draft includes the details above.
+                  </p>
+                  <a
+                    ref={draftLink}
+                    href={draftHref}
+                    onClick={event => {
+                      if (!event.currentTarget.closest("form")?.reportValidity()) event.preventDefault();
+                    }}
+                    style={{ padding: 14, borderRadius: 12, textAlign: "center", background: ACCENT, color: "#0d0d0d", fontWeight: 800, textDecoration: "none" }}
+                  >
+                    Open email draft
+                  </a>
+                </>
+              ) : <button
                 type="submit"
                 disabled={status === "loading"}
                 style={{
@@ -265,8 +300,8 @@ export default function Contact() {
                   e.currentTarget.style.boxShadow = "none";
                 }}
               >
-                {status === "loading" ? "Sending…" : "📅 Book a free 30-min call"}
-              </button>
+                {status === "loading" ? "Sending…" : "Request a free 10-minute call"}
+              </button>}
 
               <p style={{ fontSize: "0.7rem", color: "var(--text-muted)", textAlign: "center", lineHeight: 1.5 }}>
                 No commitment. I&apos;ll reply within 24 hours.

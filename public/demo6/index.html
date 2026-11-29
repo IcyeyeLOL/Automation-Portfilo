@@ -10,205 +10,275 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box}
   body{background:#0a0a0a;color:#e0e0e0;font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6}
+  [hidden]{display:none!important}
+  :focus-visible{outline:2px solid #fca5a5;outline-offset:4px}
 
-  .nav-bar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid #1a1a1a;background:rgba(10,10,10,0.92);backdrop-filter:blur(16px);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+  .nav-bar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:8px;padding:12px 20px;border-bottom:1px solid #1a1a1a;background:rgba(10,10,10,.92);backdrop-filter:blur(16px);overflow-x:auto;scrollbar-width:none;white-space:nowrap}
   .nav-bar::-webkit-scrollbar{display:none}
-  .nav-back{font-size:12px;color:#555;text-decoration:none;padding:5px 12px;border:1px solid #222;border-radius:20px;transition:all .2s;flex-shrink:0}
-  .nav-back:hover{color:#ccc;border-color:#444}
-  .nav-divider{width:1px;height:16px;background:#222;flex-shrink:0}
-  .nav-bar a.demo-link{font-size:11px;color:#555;text-decoration:none;padding:5px 12px;border:1px solid #222;border-radius:20px;transition:all .2s;flex-shrink:0}
-  .nav-bar a.demo-link:hover{color:#ccc;border-color:#444}
-  .nav-bar a.demo-link.active{color:#f87171;border-color:#ef444444;background:#ef44441a}
+  .nav-back,.nav-bar .demo-link{border:1px solid #303030;border-radius:20px;color:#a3a3a3;padding:5px 12px;text-decoration:none;flex-shrink:0}
+  .nav-back{font-size:12px}
+  .nav-bar .demo-link{font-size:11px}
+  .nav-back:hover,.nav-bar .demo-link:hover{color:#e0e0e0;border-color:#666}
+  .nav-bar .demo-link.active{color:#fca5a5;border-color:#ef444466;background:#ef44441a}
+  .nav-divider{width:1px;height:16px;background:#333;flex-shrink:0}
 
-  .hero{position:relative;overflow:hidden;text-align:center;padding:70px 20px 50px;border-bottom:1px solid #1a1a1a}
-  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(248,113,113,0.1) 0%,transparent 70%);pointer-events:none}
-  .tag{display:inline-block;background:#ef44441a;color:#f87171;border:1px solid #ef444444;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px}
-  .hero h1{font-size:clamp(28px,5vw,52px);font-weight:800;line-height:1.1;margin-bottom:16px;letter-spacing:-0.02em}
+  .hero{position:relative;overflow:hidden;text-align:center;padding:68px 20px 48px;border-bottom:1px solid #1a1a1a}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(248,113,113,.1),transparent 70%);pointer-events:none}
+  .tag{display:inline-block;background:#ef44441a;color:#fca5a5;border:1px solid #ef444444;padding:4px 14px;border-radius:20px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+  .hero h1{max-width:720px;margin:0 auto 16px;font-size:clamp(30px,5vw,52px);font-weight:800;line-height:1.1;letter-spacing:-.02em}
   .hero h1 span{color:#f87171}
-  .hero p{font-size:18px;color:#888;max-width:540px;margin:0 auto;line-height:1.7}
+  .hero p{font-size:17px;color:#adadad;max-width:540px;margin:0 auto;line-height:1.7}
+  .hero .btn{margin-top:22px;border-radius:50px}
 
-  .split{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#1a1a1a}
-  @media(max-width:700px){.split{grid-template-columns:1fr}}
+  .demo-section{max-width:860px;margin:0 auto;padding:44px 20px}
+  .demo-section h2,.cta-section h2{font-size:clamp(23px,4vw,28px);font-weight:800;letter-spacing:-.02em}
+  .demo-section>p{color:#adadad;font-size:15px;margin:5px 0 20px}
+  .demo-panel{background:#111;border:1px solid #302121;border-radius:15px;padding:clamp(16px,4vw,30px)}
+  .demo-panel h3{font-size:18px;margin:0 0 14px;scroll-margin-top:75px}
+  .demo-panel h3:focus{outline:none}
+  .demo-panel h3:focus-visible{outline:2px solid #fca5a5;outline-offset:4px;border-radius:4px}
+  .choice-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:15px}
+  .schedule-update{padding:13px 15px;border:1px solid #22c55e40;border-radius:10px;background:#0c1912;color:#bbf7d0;font-size:14px;line-height:1.6}
+  .schedule-update strong{display:block;margin-bottom:4px}
+  .status{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:#252020;border-block:1px solid #252020}
   .panel{background:#0d0d0d;padding:32px 28px}
-  .panel-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:16px}
-  .panel.before .panel-label{color:#ef4444}
-  .panel.after .panel-label{color:#22c55e}
-  .panel h2{font-size:20px;font-weight:700;margin-bottom:8px}
-  .panel p{color:#666;font-size:14px;margin-bottom:20px}
-  .showing-list{display:flex;flex-direction:column;gap:8px}
-  .showing-row{display:flex;align-items:center;gap:10px;padding:12px;background:#111;border:1px solid #1e1e1e;border-radius:8px;font-size:12px}
-  .show-time{font-size:11px;font-weight:700;color:#555;background:#161616;padding:2px 8px;border-radius:6px;white-space:nowrap}
-  .show-name{flex:1;font-weight:600;color:#ccc}
-  .show-status{font-size:11px}
-  .st-up{color:#22c55e}.st-no{color:#ef4444}.st-unk{color:#f59e0b}
+  .panel-label{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
+  .panel.before .panel-label{color:#fca5a5}
+  .panel.after .panel-label{color:#86efac}
+  .panel h2{font-size:20px;font-weight:700;margin-bottom:6px}
+  .panel p{color:#adadad;font-size:14px;margin-bottom:16px}
+  .showing-list{display:grid;gap:8px;list-style:none}
+  .showing-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 12px;padding:12px;background:#111;border:1px solid #242424;border-radius:8px;font-size:13px}
+  .show-name{font-weight:600;color:#ddd}
+  .show-status{font-size:12px}
+  .st-up{color:#86efac}
+  .st-unk{color:#fcd34d}
 
-  .demo-section{max-width:860px;margin:0 auto;padding:60px 20px}
-  .demo-section h2{font-size:28px;font-weight:800;margin-bottom:8px;letter-spacing:-0.02em}
-  .demo-section>p{color:#666;margin-bottom:36px;font-size:15px;line-height:1.7}
-  .section-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#444;margin-bottom:20px}
-  .timeline{position:relative;padding-left:32px}
-  .timeline::before{content:'';position:absolute;left:10px;top:8px;bottom:8px;width:2px;background:#1e1e1e}
-  .t-event{position:relative;opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
-  .t-event.visible{opacity:1;transform:translateY(0)}
-  .t-dot{position:absolute;left:-27px;top:14px;width:14px;height:14px;border-radius:50%;border:2px solid #333;background:#0a0a0a}
-  .t-event.visible .t-dot{border-color:#f87171;background:#f87171}
-  .t-event.ok .t-dot{border-color:#22c55e;background:#22c55e}
-  .t-card{background:#111;border:1px solid #1e1e1e;border-radius:10px;padding:14px 16px;margin-bottom:10px;margin-left:4px}
-  .t-meta{display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap}
-  .t-time{font-size:11px;font-weight:700;color:#f87171;background:#ef44441a;padding:2px 8px;border-radius:10px;white-space:nowrap}
-  .t-event.ok .t-time{color:#22c55e;background:#22c55e1a}
-  .t-source{font-size:11px;color:#555;background:#161616;padding:2px 8px;border-radius:10px}
-  .t-title{font-weight:600;font-size:14px;color:#ddd;margin-bottom:6px}
-  .t-body{font-size:13px;color:#666}
-  .sms-bubble{background:#1a0a0a;border:1px solid #f8717133;border-radius:10px;padding:12px 14px;font-size:13px;color:#fca5a5;line-height:1.6;margin-bottom:8px}
-  .sms-green{background:#051a0f;border:1px solid #22c55e33;border-radius:10px;padding:12px 14px;font-size:13px;color:#86efac;line-height:1.6}
-  .confirm-badge{display:inline-block;background:#22c55e1a;color:#22c55e;border:1px solid #22c55e33;padding:3px 10px;border-radius:10px;font-size:11px;margin-top:8px}
+  .cta-section{text-align:center;padding:50px 20px 64px}
+  .cta-section h2{margin-bottom:8px}
+  .cta-section p{color:#adadad;margin-bottom:22px;font-size:15px}
+  .cta-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+  .btn{display:inline-block;background:#b91c1c;color:#fff;font-weight:700;font-size:14px;min-height:44px;padding:11px 20px;border-radius:8px;text-decoration:none;border:1px solid #ef444477;cursor:pointer;font-family:inherit;line-height:1.5}
+  .btn:hover{background:#9f1717;box-shadow:0 0 20px #f871711f}
+  .btn-ghost{display:inline-block;background:#191515;color:#f1dede;font-size:14px;font-weight:600;min-height:44px;padding:11px 20px;border-radius:8px;text-decoration:none;border:1px solid #503737;cursor:pointer;font-family:inherit;line-height:1.5}
+  .btn-ghost:hover{border-color:#fca5a5}
 
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:50px 0 0}
-  @media(max-width:600px){.stats{grid-template-columns:1fr}}
-  .stat-card{background:#111;border:1px solid #1e1e1e;border-radius:12px;padding:20px;text-align:center;transition:border-color .2s,transform .2s}
-  .stat-card:hover{border-color:#ef444433;transform:translateY(-2px)}
-  .stat-card .num{font-size:38px;font-weight:800;color:#f87171;line-height:1;margin-bottom:6px}
-  .stat-card .stat-label{font-size:13px;color:#666}
-
-  .cta-section{text-align:center;padding:60px 20px 80px;border-top:1px solid #1a1a1a}
-  .cta-section h2{font-size:28px;font-weight:800;margin-bottom:12px;letter-spacing:-0.02em}
-  .cta-section p{color:#666;margin-bottom:32px;font-size:15px}
-  .cta-buttons{display:inline-flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-bottom:24px}
-  .btn{display:inline-block;background:#dc2626;color:#fff;font-weight:700;font-size:15px;padding:14px 32px;border-radius:8px;text-decoration:none;border:none;cursor:pointer;transition:background .2s,box-shadow .2s;font-family:inherit}
-  .btn:hover{background:#b91c1c;box-shadow:0 0 20px rgba(248,113,113,0.2)}
-  .btn-ghost{display:inline-block;background:transparent;color:#888;font-size:13px;padding:10px 20px;border-radius:8px;text-decoration:none;border:1px solid #222;cursor:pointer;transition:border-color .2s,color .2s}
-  .btn-ghost:hover{border-color:#444;color:#ccc}
-
-  .play-wrap{text-align:center;margin-bottom:40px}
-  #playBtn{background:#dc2626;color:#fff;border:none;border-radius:50px;padding:14px 36px;font-size:15px;font-weight:700;cursor:pointer;transition:background .2s,transform .1s,box-shadow .2s;touch-action:manipulation;font-family:inherit}
-  #playBtn:hover{background:#b91c1c;transform:scale(1.02);box-shadow:0 0 24px rgba(248,113,113,0.25)}
-  #playBtn:disabled{background:#333;color:#666;cursor:default;transform:none;box-shadow:none}
-  .progress-bar{height:3px;background:#1a1a1a;border-radius:3px;margin-bottom:32px;overflow:hidden}
-  .progress-fill{height:100%;background:#f87171;width:0%;transition:width .3s}
-  .ticker{text-align:center;font-size:13px;color:#555;margin-bottom:28px;min-height:20px}
-  .ticker.active{color:#f87171}
-  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
-  .pulsing{animation:pulse 1s infinite}
-
+  @media(max-width:700px){
+    .split{grid-template-columns:1fr}
+  }
   @media(max-width:480px){
-    .hero{padding:48px 16px 36px}
+    .hero{padding:42px 16px 32px}
+    .hero p{font-size:15px}
     .panel{padding:24px 16px}
-    .demo-section{padding:40px 16px}
-    .cta-section{padding:40px 16px 60px}
-    .cta-buttons{flex-direction:column;align-items:stretch}
-    .cta-buttons .btn,.cta-buttons .btn-ghost{text-align:center;margin-left:0}
+    .demo-section{padding:30px 16px}
+    .cta-section{padding:36px 16px 48px}
   }
 </style>
+<script src="/demo-embed.js"></script>
+<link rel="stylesheet" href="/appointment-motion.css">
 </head>
 <body>
 
-<nav class="nav-bar">
-  <a href="/" class="nav-back">← Portfolio</a>
-  <div class="nav-divider"></div>
-  <a href="/demo" class="demo-link">1: 60s Reply</a>
-  <a href="/demo2" class="demo-link">2: Follow-Up</a>
-  <a href="/demo3" class="demo-link">3: Reviews</a>
-  <a href="/demo4" class="demo-link">4: Qualifier</a>
-  <a href="/demo5" class="demo-link">5: Listing Blast</a>
-  <a href="/demo6" class="demo-link active">6: No-Shows</a>
-  <a href="/demo7" class="demo-link">7: Dead Leads</a>
-  <a href="/demo8" class="demo-link">8: Open House</a>
-  <a href="/demo9" class="demo-link">9: Seller Leads</a>
+<nav class="nav-bar" aria-label="Automation demos">
+  <a href="/#projects" class="nav-back">← Back to demos</a>
+  <div class="nav-divider" aria-hidden="true"></div>
+  <a href="/demo/index.html" class="demo-link">1: 60s Reply</a>
+  <a href="/demo2/index.html" class="demo-link">2: Follow-Up</a>
+  <a href="/demo3/index.html" class="demo-link">3: Reviews</a>
+  <a href="/demo4/index.html" class="demo-link">4: Qualifier</a>
+  <a href="/demo5/index.html" class="demo-link">5: Offer Blast</a>
+  <a href="/demo6/index.html" class="demo-link active" aria-current="page">6: Reminders</a>
+  <a href="/demo7/index.html" class="demo-link">7: Dead Leads</a>
+  <a href="/demo8/index.html" class="demo-link">8: Event Follow-Up</a>
+  <a href="/demo9/index.html" class="demo-link">9: Nurture</a>
 </nav>
 
-<div class="hero">
-  <div class="tag">Live Demo</div>
-  <h1>1 in 4 showings<br>ends in a <span>no-show</span></h1>
-  <p>Agents waste hours driving to empty houses. A 3-touch reminder sequence cuts no-shows by 80%. Here's exactly how it works.</p>
-</div>
+<main>
+  <header class="hero">
+    <div class="tag">Sample simulation</div>
+    <h1>Appointment reminders customers can <span>act on.</span></h1>
+    <p>Try confirming or moving a consultation. See the message the customer gets and the update your team sees.</p>
+    <button class="btn" id="playBtn" type="button" aria-controls="demo-screen" aria-expanded="false" hidden>Run demo</button>
+    <noscript><p>Enable JavaScript to try the sample.</p></noscript>
+  </header>
 
-<div class="split">
-  <div class="panel before">
-    <div class="panel-label">Without Ajani Automation</div>
-    <h2>Booked 4 showings. 1 showed up.</h2>
-    <p>You confirm by email when they book. That's it. Life happens, they forget, you're standing in an empty house at 2pm on a Saturday.</p>
-    <div class="showing-list">
-      <div class="showing-row"><div class="show-time">Sat 10am</div><div class="show-name">Sarah R. — 412 Northview</div><div class="show-status st-up">✓ Showed</div></div>
-      <div class="showing-row"><div class="show-time">Sat 12pm</div><div class="show-name">James M. — 412 Northview</div><div class="show-status st-no">✗ No-show</div></div>
-      <div class="showing-row"><div class="show-time">Sat 2pm</div><div class="show-name">David K. — 412 Northview</div><div class="show-status st-no">✗ No-show</div></div>
-      <div class="showing-row"><div class="show-time">Sat 4pm</div><div class="show-name">Maria T. — 412 Northview</div><div class="show-status st-no">✗ No-show</div></div>
+  <section class="demo-section" id="appointment-demo" aria-labelledby="appointment-demo-title">
+    <h2 id="appointment-demo-title">Try an appointment reminder</h2>
+    <p>Alex Morgan has an upcoming consultation tomorrow at 2 p.m.</p>
+    <div class="demo-panel" id="demo-screen" hidden>
+      <div class="appointment-conversation">
+        <h3 id="reminder-heading" tabindex="-1">Messages with Alex Morgan</h3>
+        <ol class="appointment-thread" aria-label="Appointment text conversation">
+          <li id="thread-reminder"><span>Scheduling desk</span><p>Hi Alex, a quick reminder about your consultation tomorrow at 2 p.m. Can you make it?</p></li>
+          <li id="thread-reply" class="customer-reply" hidden><span>Alex</span><p></p></li>
+          <li id="thread-offer" hidden><span>Scheduling desk</span><p>Tomorrow at 4 p.m. is open. Would that work?</p></li>
+          <li id="thread-slot" class="customer-reply" hidden><span>Alex</span><p>Yes, 4 p.m. works for me.</p></li>
+          <li id="thread-receipt" hidden><span>Scheduling desk</span><p id="outcome-message"></p></li>
+        </ol>
+        <div class="choice-row" id="reminder" aria-label="Reply as Alex" role="group">
+          <button class="btn" id="confirm" type="button">Confirm</button>
+          <button class="btn-ghost" id="reschedule" type="button">Reschedule</button>
+        </div>
+        <div class="choice-row" id="choose-time" aria-label="Choose a new time" role="group" hidden>
+          <button class="btn" id="choose-slot" type="button">Move to tomorrow at 4 p.m.</button>
+          <button class="btn-ghost" id="back-to-reminder" type="button">Back to reminder</button>
+        </div>
+        <div class="choice-row" id="outcome" hidden>
+          <button class="btn-ghost" id="replay" type="button">Try another response</button>
+        </div>
+      </div>
+
+      <div class="appointment-calendar-column">
+        <div class="schedule-update" id="calendar-summary" hidden>
+          <strong id="outcome-status"></strong>
+          <p id="outcome-detail"></p>
+        </div>
+      </div>
+      <p class="status" role="status" id="announcement"></p>
     </div>
-    <div style="margin-top:14px;padding:12px 14px;background:#ef44441a;border:1px solid #ef444433;border-radius:8px;font-size:13px;color:#fca5a5;">⚠️ 6 hours of your Saturday. 1 showing actually happened.</div>
+    <template id="appointment-visuals">
+      <div class="appointment-route" aria-hidden="true">
+        <i class="route-line"></i>
+        <span class="route-envelope route-reminder">✉</span>
+        <span class="route-envelope route-reply">✉</span>
+      </div>
+      <div class="appointment-calendar">
+        <div class="calendar-heading">
+          <span class="calendar-glyph" aria-hidden="true"></span>
+          <strong>Team calendar</strong>
+          <span>Tomorrow</span>
+        </div>
+        <div class="calendar-times" aria-hidden="true">
+          <div class="calendar-slot">
+            <span class="slot-time">2:00 PM</span>
+            <span class="slot-space">Available</span>
+          </div>
+          <div class="calendar-slot">
+            <span class="slot-time">4:00 PM</span>
+            <span class="slot-space">Available</span>
+          </div>
+          <div class="calendar-booking">
+            <strong>Alex Morgan</strong>
+            <span>Consultation</span>
+            <i class="booking-receipt">✓</i>
+          </div>
+        </div>
+      </div>
+    </template>
+  </section>
+
+  <div class="split">
+    <section class="panel before" aria-labelledby="manual-heading">
+      <div class="panel-label">Manual follow-up</div>
+      <h2 id="manual-heading">The team has to check who’s coming</h2>
+      <p>Someone sends a reminder, watches for replies, and updates the calendar if plans change.</p>
+      <ul class="showing-list">
+        <li class="showing-row"><span class="show-name">Send a reminder</span><span class="show-status st-unk">Staff task</span></li>
+        <li class="showing-row"><span class="show-name">Check for a reply</span><span class="show-status st-unk">Awaiting review</span></li>
+        <li class="showing-row"><span class="show-name">Move the appointment</span><span class="show-status st-unk">Manual update</span></li>
+      </ul>
+    </section>
+    <section class="panel after" aria-labelledby="automated-heading">
+      <div class="panel-label">Automated reminders</div>
+      <h2 id="automated-heading">Replies update the calendar</h2>
+      <p>Customers can respond from the reminder. Your team can see who’s confirmed, rescheduled, or still needs attention.</p>
+      <ul class="showing-list">
+        <li class="showing-row"><span class="show-name">Reminder goes out</span><span class="show-status st-up">At the agreed time</span></li>
+        <li class="showing-row"><span class="show-name">Customer confirms or reschedules</span><span class="show-status st-up">Response recorded</span></li>
+        <li class="showing-row"><span class="show-name">Calendar reflects the reply</span><span class="show-status st-up">Team updated</span></li>
+      </ul>
+    </section>
   </div>
-  <div class="panel after">
-    <div class="panel-label">With Ajani Automation</div>
-    <h2>4 booked. 4 showed up.</h2>
-    <p>Every confirmed showing gets a 3-touch reminder: 24 hours before, 2 hours before, 30 minutes before. One-click confirm or cancel. Zero surprises.</p>
-    <div class="showing-list">
-      <div class="showing-row" style="border-color:#22c55e44"><div class="show-time">Sat 10am</div><div class="show-name">Sarah R. — Confirmed ×3</div><div class="show-status st-up">✓ Showed</div></div>
-      <div class="showing-row" style="border-color:#22c55e44"><div class="show-time">Sat 12pm</div><div class="show-name">James M. — Confirmed ×3</div><div class="show-status st-up">✓ Showed</div></div>
-      <div class="showing-row" style="border-color:#22c55e44"><div class="show-time">Sat 2pm</div><div class="show-name">David K. — Confirmed ×3</div><div class="show-status st-up">✓ Showed</div></div>
-      <div class="showing-row" style="border-color:#22c55e44"><div class="show-time">Sat 4pm</div><div class="show-name">Maria T. — Confirmed ×3</div><div class="show-status st-up">✓ Showed</div></div>
+
+  <section class="cta-section" aria-labelledby="contact-heading">
+    <h2 id="contact-heading">Set up reminders for your appointments</h2>
+    <p>We can review how your team books appointments and where reminders would help.</p>
+    <div class="cta-buttons">
+      <a href="mailto:olakunleajani@ajaniautomation.com?subject=Appointment%20Reminder%20Demo" class="btn">Book a Free Call</a>
+      <a href="mailto:olakunleajani@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
     </div>
-    <div style="margin-top:14px;padding:12px 14px;background:#16653133;border:1px solid #22c55e33;border-radius:8px;font-size:13px;color:#86efac;">✅ All 4 showed. Sarah made an offer. 6 hours of your Saturday actually mattered.</div>
-  </div>
-</div>
-
-<div class="demo-section">
-  <div class="section-label">Watch James's reminder sequence</div>
-  <h2>James booked a Saturday 12pm showing. Watch the reminders fire.</h2>
-  <p>Three automatic touchpoints — each one easier to confirm. By the time Saturday arrives, James has clicked "I'll be there" twice. No-shows become rare.</p>
-  <div class="play-wrap"><button id="playBtn" onclick="runDemo()">▶ Play Reminder Sequence</button></div>
-  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="ticker" id="ticker">Press play to watch the 3-touch reminder sequence.</div>
-  <div class="timeline">
-    <div class="t-event" id="e1"><div class="t-dot"></div><div class="t-card">
-      <div class="t-meta"><div class="t-time">Friday 12pm</div><div class="t-source">24hr reminder · Email</div></div>
-      <div class="t-title">24-hour reminder sent</div>
-      <div class="sms-bubble">"Hi James! Just a reminder — your showing at 412 Northview Drive is tomorrow Saturday at 12pm. The address is 412 Northview Dr, Northside.<br><br>Reply YES to confirm or NO to cancel so I can offer the slot to someone else."</div>
-      <div class="confirm-badge">✓ James replied YES at 12:43pm</div>
-    </div></div>
-    <div class="t-event ok" id="e2"><div class="t-dot"></div><div class="t-card">
-      <div class="t-meta"><div class="t-time">Saturday 10am</div><div class="t-source">2hr reminder · SMS</div></div>
-      <div class="t-title">2-hour reminder — with directions</div>
-      <div class="sms-bubble">"📍 James — your showing is in 2 hours (12pm). Address: 412 Northview Dr. Parking on street. I'll be out front. See you soon! — Olakunle"</div>
-      <div class="confirm-badge">✓ Delivered. James opened at 10:04am.</div>
-    </div></div>
-    <div class="t-event ok" id="e3"><div class="t-dot"></div><div class="t-card">
-      <div class="t-meta"><div class="t-time">Saturday 11:30am</div><div class="t-source">30min reminder · SMS</div></div>
-      <div class="t-title">30-minute heads-up</div>
-      <div class="sms-bubble">"Hey James — 30 minutes! 412 Northview Dr. I'm already here. See you at noon. 👋"</div>
-      <div class="confirm-badge">✓ James replied "On my way!"</div>
-    </div></div>
-    <div class="t-event ok" id="e4"><div class="t-dot"></div><div class="t-card">
-      <div class="t-meta"><div class="t-time">Saturday 12:00pm</div><div class="t-source">Showing complete</div></div>
-      <div class="t-title">James showed up. On time.</div>
-      <div class="sms-green">"Showing complete. James toured 412 Northview. Post-showing follow-up triggered for Monday 9am. Offer? Book another showing? Sequence ready."</div>
-    </div></div>
-  </div>
-  <div class="stats">
-    <div class="stat-card"><div class="num">80%</div><div class="stat-label">Reduction in no-shows<br>with 3-touch reminders</div></div>
-    <div class="stat-card"><div class="num">3</div><div class="stat-label">Automated reminders<br>per showing</div></div>
-    <div class="stat-card"><div class="num" style="color:#22c55e">0</div><div class="stat-label">Wasted hours standing<br>in empty houses</div></div>
-  </div>
-</div>
-
-<div class="cta-section">
-  <h2>Stop driving to empty houses.</h2>
-  <p>We set up the full reminder system for you in one call.</p>
-  <div class="cta-buttons">
-    <a href="mailto:olakunle@ajaniautomation.com?subject=No-Show+Demo" class="btn">Book a Free Call</a>
-    <a href="mailto:olakunle@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
-  </div>
-  <span style="color:#333;font-size:13px">Ajani Automation · linkedin.com/in/olakunleajani</span>
-</div>
+  </section>
+</main>
 
 <script>
-  let running=false;
-  function runDemo(){
-    if(running)return;running=true;
-    const btn=document.getElementById('playBtn'),fill=document.getElementById('progressFill'),tick=document.getElementById('ticker');
-    btn.disabled=true;btn.textContent='Running...';tick.className='ticker active pulsing';
-    document.querySelectorAll('.t-event').forEach(el=>el.classList.remove('visible'));fill.style.width='0%';
-    [{id:'e1',delay:600,p:25,msg:'Friday 12pm — 24hr reminder sent...'},{id:'e2',delay:3000,p:52,msg:'Saturday 10am — 2hr reminder with directions sent...'},{id:'e3',delay:5500,p:78,msg:'11:30am — 30 minute heads-up. James says "On my way!"'},{id:'e4',delay:7500,p:100,msg:'James showed up on time. Zero no-shows.'}]
-    .forEach(({id,delay,p,msg})=>setTimeout(()=>{document.getElementById(id).classList.add('visible');fill.style.width=p+'%';tick.textContent=msg;if(p===100){tick.className='ticker';btn.disabled=false;btn.textContent='↺ Replay';running=false;}},delay));
+  const runButton = document.getElementById('playBtn');
+  const demo = document.getElementById('demo-screen');
+  const reminder = document.getElementById('reminder');
+  const chooseTime = document.getElementById('choose-time');
+  const outcome = document.getElementById('outcome');
+  const announcement = document.getElementById('announcement');
+  const embedded = document.documentElement.hasAttribute('data-demo-embed');
+  if (embedded) {
+    const visuals = document.getElementById('appointment-visuals').content.cloneNode(true);
+    const heading = document.getElementById('reminder-heading');
+    heading.replaceChildren();
+    const owner = document.createElement('span');
+    owner.className = 'message-owner';
+    owner.textContent = 'Alex’s messages';
+    heading.append(owner, document.createTextNode('Scheduling desk'));
+    demo.querySelector('.appointment-calendar-column').prepend(visuals.querySelector('.appointment-calendar'));
+    demo.append(visuals);
   }
+  demo.dataset.screen = reminder.id;
+
+  const confirmed = {
+    reply: 'Yes, I’ll be there at 2 p.m.',
+    status: 'Confirmed for tomorrow at 2 p.m.',
+    message: 'Thanks, Alex! Your consultation is confirmed for tomorrow at 2 p.m. See you then.',
+    detail: 'The 2 p.m. booking now shows Alex’s confirmation.',
+  };
+  const rescheduled = {
+    reply: 'Can we move my appointment?',
+    status: 'Rescheduled to tomorrow at 4 p.m.',
+    message: 'You’re all set, Alex. Your consultation has moved to tomorrow at 4 p.m.',
+    detail: 'The 2 p.m. slot is available again. Future reminders follow the 4 p.m. booking.',
+  };
+
+  const reply = document.getElementById('thread-reply');
+  const receipt = document.getElementById('thread-receipt');
+  const message = document.getElementById('outcome-message');
+  const calendarSummary = document.getElementById('calendar-summary');
+
+  function showScreen(screen, result) {
+    const moving = screen === chooseTime || result === rescheduled;
+    demo.dataset.screen = screen.id;
+    if (result) demo.dataset.result = moving ? 'rescheduled' : 'confirmed';
+    else delete demo.dataset.result;
+    reminder.hidden = screen !== reminder;
+    chooseTime.hidden = screen !== chooseTime;
+    outcome.hidden = screen !== outcome;
+    reply.hidden = screen === reminder;
+    reply.querySelector('p').textContent = moving ? rescheduled.reply : result ? result.reply : '';
+    document.getElementById('thread-offer').hidden = !moving;
+    document.getElementById('thread-slot').hidden = result !== rescheduled;
+    receipt.hidden = calendarSummary.hidden = screen !== outcome;
+    message.textContent = result?.message || '';
+    document.getElementById('outcome-status').textContent = result?.status || '';
+    document.getElementById('outcome-detail').textContent = result?.detail || '';
+    announcement.textContent = result?.status || (moving ? 'Alex requested a new time. Tomorrow at 4 p.m. is available.' : '');
+    if (embedded) {
+      const thread = demo.querySelector('.appointment-thread');
+      thread.scrollTop = screen === reminder ? 0 : thread.scrollHeight;
+    }
+    const focusTarget = screen.querySelector('button');
+    focusTarget.focus({ preventScroll: embedded });
+  }
+
+  function startDemo() {
+    demo.hidden = false;
+    runButton.setAttribute('aria-expanded', 'true');
+    showScreen(reminder);
+  }
+
+  runButton.addEventListener('click', startDemo);
+  document.getElementById('confirm').addEventListener('click', () => showScreen(outcome, confirmed));
+  document.getElementById('reschedule').addEventListener('click', () => showScreen(chooseTime));
+  document.getElementById('choose-slot').addEventListener('click', () => showScreen(outcome, rescheduled));
+  document.getElementById('back-to-reminder').addEventListener('click', () => showScreen(reminder));
+  document.getElementById('replay').addEventListener('click', startDemo);
+  runButton.hidden = false;
 </script>
 </body>
 </html>

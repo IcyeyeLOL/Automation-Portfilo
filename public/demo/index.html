@@ -104,9 +104,13 @@
   .cta-footer{color:#333;font-size:12px;margin-top:20px}
 
   .play-wrap{text-align:center;margin-bottom:40px}
-  #playBtn{background:#ff6b35;color:#fff;border:none;border-radius:50px;padding:14px 40px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.01em;transition:background .2s,transform .15s,box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
-  #playBtn:hover{background:#e55a25;transform:scale(1.03);box-shadow:0 0 28px rgba(255,107,53,.4)}
-  #playBtn:active{transform:scale(.97)}
+  .nav-bar a.nav-back{color:#aaa}
+  .hero-run{display:inline-block;text-decoration:none}
+  .hero-run:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  #workflow-demo{scroll-margin-top:48px}
+  #playBtn,.hero-run{background:#ff6b35;color:#fff;border:none;border-radius:50px;padding:14px 40px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit;letter-spacing:.01em;transition:background .2s,transform .15s,box-shadow .2s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  #playBtn:hover,.hero-run:hover{background:#e55a25;transform:scale(1.03);box-shadow:0 0 28px rgba(255,107,53,.4)}
+  #playBtn:active,.hero-run:active{transform:scale(.97)}
   #playBtn:disabled{background:#222;color:#555;cursor:default;transform:none;box-shadow:none}
 
   .progress-bar{height:3px;background:#1a1a1a;border-radius:3px;margin-bottom:32px;overflow:hidden}
@@ -125,27 +129,29 @@
     .hero p{font-size:15px}
   }
 </style>
+<script src="/demo-embed.js"></script>
 </head>
 <body>
 
 <div class="nav-bar">
-  <a href="/" class="nav-back">← Portfolio</a>
+  <a href="/#projects" class="nav-back">← Back to demos</a>
   <div class="nav-divider"></div>
-  <a href="/demo" class="active">1: 60s Reply</a>
-  <a href="/demo2">2: Follow-Up</a>
-  <a href="/demo3">3: Reviews</a>
-  <a href="/demo4">4: Qualifier</a>
-  <a href="/demo5">5: Listing Blast</a>
-  <a href="/demo6">6: No-Shows</a>
-  <a href="/demo7">7: Dead Leads</a>
-  <a href="/demo8">8: Open House</a>
-  <a href="/demo9">9: Seller Leads</a>
+  <a href="/demo/index.html" class="active">1: 60s Reply</a>
+  <a href="/demo2/index.html">2: Follow-Up</a>
+  <a href="/demo3/index.html">3: Reviews</a>
+  <a href="/demo4/index.html">4: Qualifier</a>
+  <a href="/demo5/index.html">5: Listing Blast</a>
+  <a href="/demo6/index.html">6: No-Shows</a>
+  <a href="/demo7/index.html">7: Dead Leads</a>
+  <a href="/demo8/index.html">8: Open House</a>
+  <a href="/demo9/index.html">9: Seller Leads</a>
 </div>
 
 <div class="hero">
-  <div class="tag">Live Demo</div>
+  <div class="tag">Sample simulation</div>
   <h1>The difference between<br><span>60 seconds</span> and 4 hours</h1>
   <p>Real estate agents lose 30% of their leads to slow response. Here's what happens to the same 3 inquiries, with and without us.</p>
+  <a class="hero-run" href="#workflow-demo" onclick="runDemo()">Run demo</a>
 </div>
 
 <div class="split">
@@ -225,7 +231,7 @@
   </div>
 </div>
 
-<div class="demo-section">
+<div class="demo-section" id="workflow-demo" tabindex="-1">
   <div class="section-label">Watch it happen</div>
   <h2>Same inquiry. See what happens in real time.</h2>
   <p>Press play. Watch a messy LoopNet DM get picked up, turned into a real reply, logged, and your phone notified — in under 60 seconds.</p>
@@ -234,7 +240,7 @@
     <button id="playBtn" onclick="runDemo()">▶ Play Demo</button>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="ticker" id="ticker">Press play to watch the workflow run live.</div>
+  <div class="ticker" id="ticker" role="status">Press play to watch the sample workflow.</div>
 
   <div class="timeline" id="timeline">
     <div class="t-event" id="e1">
@@ -330,14 +336,14 @@
   <h2>Want this for your business?</h2>
   <p>We'll set it up for you, free of charge. Takes one call.</p>
   <div class="cta-buttons">
-    <a href="mailto:olakunle@ajaniautomation.com?subject=Demo%20Request" class="btn">Book a Free Call</a>
-    <a href="mailto:olakunle@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
+    <a href="mailto:olakunleajani@ajaniautomation.com?subject=Demo%20Request" class="btn">Book a Free Call</a>
+    <a href="mailto:olakunleajani@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
   </div>
   <div class="cta-footer">Ajani Automation · linkedin.com/in/olakunleajani</div>
 </div>
 
 <script>
-  const events = [
+  const workflowSteps = [
     {id:'e1',delay:600,progress:10,msg:'Inquiry arrives from LoopNet...'},
     {id:'e2',delay:1800,progress:25,msg:'Workflow triggered. Parsing inquiry...'},
     {id:'e3',delay:3400,progress:55,msg:'Personalized reply drafted and sent. (0:47)'},
@@ -350,9 +356,10 @@
     if(running)return;running=true;
     const btn=document.getElementById('playBtn'),fill=document.getElementById('progressFill'),tick=document.getElementById('ticker');
     btn.disabled=true;btn.textContent='Running...';tick.className='ticker active pulsing';
+    tick.textContent = 'Starting sample simulation...';
     document.querySelectorAll('.t-event').forEach(el=>el.classList.remove('visible'));
     fill.style.width='0%';
-    events.forEach(({id,delay,progress,msg})=>{
+    workflowSteps.forEach(({id,delay,progress,msg})=>{
       setTimeout(()=>{
         const el=document.getElementById(id);if(el)el.classList.add('visible');
         fill.style.width=progress+'%';tick.textContent=msg;

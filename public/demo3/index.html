@@ -106,8 +106,12 @@
   .btn-ghost:hover { border-color: #444; color: #ccc; }
 
   .play-wrap { text-align: center; margin-bottom: 40px; }
-  #playBtn { background: #d97706; color: #fff; border: none; border-radius: 50px; padding: 14px 36px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.1s, box-shadow 0.2s; touch-action: manipulation; font-family: inherit; }
-  #playBtn:hover { background: #b45309; transform: scale(1.02); box-shadow: 0 0 24px rgba(251,191,36,0.3); }
+  .nav-bar a.nav-back{color:#aaa}
+  .hero-run{display:inline-block;text-decoration:none}
+  .hero-run:focus-visible{outline:2px solid #fff;outline-offset:4px}
+  #workflow-demo{scroll-margin-top:48px}
+  #playBtn,.hero-run { background: #d97706; color: #fff; border: none; border-radius: 50px; padding: 14px 36px; font-size: 15px; font-weight: 700; cursor: pointer; transition: background 0.2s, transform 0.1s, box-shadow 0.2s; touch-action: manipulation; font-family: inherit; }
+  #playBtn:hover,.hero-run:hover { background: #b45309; transform: scale(1.02); box-shadow: 0 0 24px rgba(251,191,36,0.3); }
   #playBtn:disabled { background: #333; color: #666; cursor: default; transform: none; box-shadow: none; }
   .progress-bar { height: 3px; background: #1a1a1a; border-radius: 3px; margin-bottom: 32px; overflow: hidden; }
   .progress-fill { height: 100%; background: #fbbf24; width: 0%; transition: width 0.3s ease; }
@@ -125,27 +129,29 @@
     .cta-buttons .btn, .cta-buttons .btn-ghost { text-align: center; margin-left: 0; }
   }
 </style>
+<script src="/demo-embed.js"></script>
 </head>
 <body>
 
 <nav class="nav-bar">
-  <a href="/" class="nav-back">← Portfolio</a>
+  <a href="/#projects" class="nav-back">← Back to demos</a>
   <div class="nav-divider"></div>
-  <a href="/demo" class="demo-link">1: 60s Reply</a>
-  <a href="/demo2" class="demo-link">2: Follow-Up</a>
-  <a href="/demo3" class="demo-link active">3: Reviews</a>
-  <a href="/demo4" class="demo-link">4: Qualifier</a>
-  <a href="/demo5" class="demo-link">5: Listing Blast</a>
-  <a href="/demo6" class="demo-link">6: No-Shows</a>
-  <a href="/demo7" class="demo-link">7: Dead Leads</a>
-  <a href="/demo8" class="demo-link">8: Open House</a>
-  <a href="/demo9" class="demo-link">9: Seller Leads</a>
+  <a href="/demo/index.html" class="demo-link">1: 60s Reply</a>
+  <a href="/demo2/index.html" class="demo-link">2: Follow-Up</a>
+  <a href="/demo3/index.html" class="demo-link active">3: Reviews</a>
+  <a href="/demo4/index.html" class="demo-link">4: Qualifier</a>
+  <a href="/demo5/index.html" class="demo-link">5: Listing Blast</a>
+  <a href="/demo6/index.html" class="demo-link">6: No-Shows</a>
+  <a href="/demo7/index.html" class="demo-link">7: Dead Leads</a>
+  <a href="/demo8/index.html" class="demo-link">8: Open House</a>
+  <a href="/demo9/index.html" class="demo-link">9: Seller Leads</a>
 </nav>
 
 <div class="hero">
-  <div class="tag">Live Demo</div>
+  <div class="tag">Sample simulation</div>
   <h1>Every closing should give you<br><span>5 stars and a referral</span></h1>
   <p>Most agents close a deal and move on. Here's how one closing turns into a 5-star review, a testimonial, and a referred client — automatically.</p>
+  <a class="hero-run" href="#workflow-demo" onclick="runDemo()">Run demo</a>
 </div>
 
 <div class="split">
@@ -220,7 +226,7 @@
   </div>
 </div>
 
-<div class="demo-section">
+<div class="demo-section" id="workflow-demo" tabindex="-1">
   <div class="section-label">Watch one closing become three touchpoints</div>
   <h2>Sarah just closed. Watch what happens next — automatically.</h2>
   <p>The moment a deal closes, a 30-day sequence fires: thank you → Google review request → referral ask. Zero manual work.</p>
@@ -229,7 +235,7 @@
     <button id="playBtn" onclick="runDemo()">▶ Play Sequence</button>
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-  <div class="ticker" id="ticker">Press play to watch the post-closing sequence.</div>
+  <div class="ticker" id="ticker" role="status">Press play to watch the post-closing sequence.</div>
 
   <div class="timeline" id="timeline">
 
@@ -336,14 +342,14 @@
   <h2>Turn every closing into your next client.</h2>
   <p>We build the whole sequence for you. One setup call.</p>
   <div class="cta-buttons">
-    <a href="mailto:olakunle@ajaniautomation.com?subject=Review%20Robot%20Demo" class="btn">Book a Free Call</a>
-    <a href="mailto:olakunle@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
+    <a href="mailto:olakunleajani@ajaniautomation.com?subject=Review%20Robot%20Demo" class="btn">Book a Free Call</a>
+    <a href="mailto:olakunleajani@ajaniautomation.com" class="btn-ghost">Email Olakunle</a>
   </div>
   <span style="color:#333;font-size:13px;">Ajani Automation · linkedin.com/in/olakunleajani</span>
 </div>
 
 <script>
-  const events = [
+  const workflowSteps = [
     { id:'e1', delay:500,  progress:10, msg:'Deal closed — sequence triggered...' },
     { id:'e2', delay:2000, progress:25, msg:'Personalized thank-you sent same day...' },
     { id:'e3', delay:4000, progress:50, msg:'Day 2 — review request sent at the perfect moment...' },
@@ -360,9 +366,10 @@
     const tick = document.getElementById('ticker');
     btn.disabled = true; btn.textContent = 'Running...';
     tick.className = 'ticker active pulsing';
+    tick.textContent = 'Starting sample simulation...';
     document.querySelectorAll('.t-event').forEach(el => el.classList.remove('visible'));
     fill.style.width = '0%';
-    events.forEach(({ id, delay, progress, msg }) => {
+    workflowSteps.forEach(({ id, delay, progress, msg }) => {
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) el.classList.add('visible');
