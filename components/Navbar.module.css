@@ -1,0 +1,39 @@
+.link {
+  position: relative;
+  padding-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.link[aria-current="location"] { color: var(--accent); }
+
+.link[aria-current="location"]::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  border-radius: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(57, 255, 110, 0.6);
+  content: "";
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover { color: var(--text-primary); }
+}
+
+.mobileContact {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  white-space: nowrap;
+}
+
+.mobileContact[aria-current="location"]::after {
+  inset-inline: 4px;
+  bottom: 10px;
+}

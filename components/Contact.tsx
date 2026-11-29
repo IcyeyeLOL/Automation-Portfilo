@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef } from "react";
 import { useWindowWidth } from "../hooks/useWindowWidth";
 import { callRequestSubject, contactEmail } from "@/lib/contact";
+import { socialProfiles } from "@/lib/socialProfiles";
 
 const EmailIcon = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -178,7 +179,7 @@ export default function Contact() {
             >
               <span style={{ color: ACCENT }}><EmailIcon /></span> Email me
             </a>
-            <a href="https://www.linkedin.com/in/olakunleajani/" target="_blank" rel="noopener noreferrer"
+            <a href={socialProfiles.linkedin} target="_blank" rel="noopener noreferrer"
               style={{
                 flex: 1, display: "flex", alignItems: "center", gap: 8,
                 padding: "9px 12px", borderRadius: 10,

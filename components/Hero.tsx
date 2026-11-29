@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { socialProfiles } from "@/lib/socialProfiles";
 import styles from "./Hero.module.css";
 
 const GithubIcon = () => (
@@ -230,42 +231,15 @@ export default function Hero() {
             flexWrap: "wrap",
           }}
         >
-          <a
-            href="#contact"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 8,
-              borderRadius: 9999,
-              border: "1.5px solid var(--accent)",
-              color: "var(--accent)",
-              textDecoration: "none",
-              fontSize: "0.9rem",
-              fontWeight: 700,
-              transition: "background 0.22s, color 0.22s, box-shadow 0.22s",
-              letterSpacing: "0.01em",
-            }}
-            onMouseEnter={(e) => {
-              const el = e.currentTarget;
-              el.style.background = "var(--accent)";
-              el.style.color = "#0d0d0d";
-              el.style.boxShadow = "0 0 24px rgba(57,255,110,0.4)";
-            }}
-            onMouseLeave={(e) => {
-              const el = e.currentTarget;
-              el.style.background = "transparent";
-              el.style.color = "var(--accent)";
-              el.style.boxShadow = "none";
-            }}
-          >
+          <a className={styles.contactButton} href="#contact">
             ✉ Contact me
           </a>
 
           <div className={styles.socials}>
             {[
-              { icon: <GithubIcon />, href: "https://github.com/IcyeyeLOL", label: "GitHub" },
-              { icon: <LinkedinIcon />, href: "https://www.linkedin.com/in/olakunleajani/", label: "LinkedIn" },
-              { icon: <InstagramIcon />, href: "https://www.instagram.com/i_had_to_change_username/", label: "Instagram" },
+              { icon: <GithubIcon />, href: socialProfiles.github, label: "GitHub" },
+              { icon: <LinkedinIcon />, href: socialProfiles.linkedin, label: "LinkedIn" },
+              { icon: <InstagramIcon />, href: socialProfiles.instagram, label: "Instagram" },
             ].map(({ icon, href, label }) => (
               <a
                 key={label}

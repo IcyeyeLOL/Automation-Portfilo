@@ -2,14 +2,13 @@
 
 import { useState, useEffect } from "react";
 import { useWindowWidth } from "../hooks/useWindowWidth";
+import styles from "./Navbar.module.css";
 
 const demosLink = { label: "Demos", href: "#projects" };
+const contactLink = { label: "Contact me", href: "#contact" };
+const mobileMenuLinks = [{ label: "Home", href: "#home" }, demosLink];
 
-const navLinks = [
-  { label: "Home", href: "#home" },
-  demosLink,
-  { label: "Contact me", href: "#contact" },
-];
+const navLinks = [...mobileMenuLinks, contactLink];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -123,42 +122,11 @@ export default function Navbar() {
                 }}
               >
                 <a
+                  className={styles.link}
                   href={href}
                   aria-current={active === href ? "location" : undefined}
-                  style={{
-                    textDecoration: "none",
-                    fontSize: "0.875rem",
-                    fontWeight: 500,
-                    color:
-                      active === href ? "var(--accent)" : "var(--text-muted)",
-                    transition: "color 0.2s",
-                    position: "relative",
-                    paddingBottom: 4,
-                  }}
-                  onMouseEnter={(e) =>
-                    ((e.currentTarget as HTMLAnchorElement).style.color =
-                      "var(--text-primary)")
-                  }
-                  onMouseLeave={(e) =>
-                    ((e.currentTarget as HTMLAnchorElement).style.color =
-                      active === href ? "var(--accent)" : "var(--text-muted)")
-                  }
                 >
                   {label}
-                  {active === href && (
-                    <span
-                      style={{
-                        position: "absolute",
-                        bottom: 0,
-                        left: 0,
-                        right: 0,
-                        height: 1,
-                        background: "var(--accent)",
-                        borderRadius: 1,
-                        boxShadow: "0 0 6px rgba(57,255,110,0.6)",
-                      }}
-                    />
-                  )}
                 </a>
               </li>
             ))}
@@ -185,6 +153,14 @@ export default function Navbar() {
                 {demosLink.label}
               </a>
             )}
+            <a
+              className={`${styles.link} ${styles.mobileContact}`}
+              href={contactLink.href}
+              aria-current={active === contactLink.href ? "location" : undefined}
+              onClick={() => setMenuOpen(false)}
+            >
+              {contactLink.label}
+            </a>
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
@@ -255,7 +231,7 @@ export default function Navbar() {
             flexDirection: "column",
           }}
         >
-          {navLinks.map(({ label, href }) => (
+          {mobileMenuLinks.map(({ label, href }) => (
             <a
               key={href}
               href={href}
