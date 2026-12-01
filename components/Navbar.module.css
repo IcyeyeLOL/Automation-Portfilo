@@ -25,15 +25,12 @@
   .link:hover { color: var(--text-primary); }
 }
 
-.mobileContact {
-  display: inline-flex;
+.mobileActions {
+  display: flex;
   align-items: center;
-  min-height: 44px;
-  padding: 0 4px;
-  white-space: nowrap;
+  gap: clamp(4px, 2vw, 12px);
 }
 
-.mobileContact[aria-current="location"]::after {
-  inset-inline: 4px;
-  bottom: 10px;
+.mobileContact {
+  --contact-button-inline-padding: 12px;
 }

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import { socialProfiles } from "@/lib/socialProfiles";
+import ContactButton from "./ContactButton";
 import styles from "./Hero.module.css";
 
 const GithubIcon = () => (
@@ -231,9 +232,7 @@ export default function Hero() {
             flexWrap: "wrap",
           }}
         >
-          <a className={styles.contactButton} href="#contact">
-            ✉ Contact me
-          </a>
+          <ContactButton />
 
           <div className={styles.socials}>
             {[

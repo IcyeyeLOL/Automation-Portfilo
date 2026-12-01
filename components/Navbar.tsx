@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useWindowWidth } from "../hooks/useWindowWidth";
+import ContactButton from "./ContactButton";
 import styles from "./Navbar.module.css";
 
 const demosLink = { label: "Demos", href: "#projects" };
@@ -134,7 +135,7 @@ export default function Navbar() {
         )}
 
         {isMobile && (
-          <div style={{ display: "flex", gap: 12, alignItems: "center" }}>
+          <div className={styles.mobileActions}>
             {!menuOpen && (
               <a
                 href={demosLink.href}
@@ -153,14 +154,11 @@ export default function Navbar() {
                 {demosLink.label}
               </a>
             )}
-            <a
-              className={`${styles.link} ${styles.mobileContact}`}
-              href={contactLink.href}
+            <ContactButton
+              className={styles.mobileContact}
               aria-current={active === contactLink.href ? "location" : undefined}
               onClick={() => setMenuOpen(false)}
-            >
-              {contactLink.label}
-            </a>
+            />
             <button
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
