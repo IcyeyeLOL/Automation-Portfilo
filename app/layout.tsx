@@ -7,10 +7,20 @@ export const viewport: Viewport = {
   maximumScale: 5,
 };
 
+const title = "Olakunle Ajani — Automation Engineer";
+const description =
+  "Business automation for lead replies, follow-up, appointments, and customer handoffs. See the process, try a demo, and request a free intro call.";
+
 export const metadata: Metadata = {
-  title: "Olakunle Ajani — Automation Engineer",
-  description:
-    "Business automation for lead replies, follow-up, appointments, and customer handoffs. See the process, try a demo, and request a free intro call.",
+  metadataBase: new URL("https://kunle-portfilo.com"),
+  title,
+  description,
+  openGraph: {
+    type: "website",
+    url: "/",
+    title,
+    description,
+  },
 };
 
 export default function RootLayout({
